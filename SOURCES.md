@@ -149,3 +149,10 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - Claude 补入三个精确社区候选 `anthropic.auth0.com`、`anthropic-com.ghost.io` 与 `anthropic.com.cdn.cloudflare.net`。2026-11-19 对照公开清单，三者分别被列为认证、内容和 CDN 候选，现行客户端用途缺少实测佐证（6/10）。只覆盖所列主机。[Net.Coffee Claude](https://ip.net.coffee/claude/site.html) · [社区检查脚本](https://github.com/th3weird0/Claude-IP-Check/blob/main/ClaudeCheck.v2.8.ps1)
 - 暂缓通用 Sentry、Statsig、Persona、Fathom、NTP、关键字以及整 ASN 分流。此类规则可能覆盖其他应用或域名，且缺少足以确定当前 Claude 或 ChatGPT 客户端目标的专用主机证据。Claude 的 Persona 合作有官方确认，不能据此判定整个第三方域必须同出口。上游衍生清单中的额外同名域和共享主机也保留待核实。[Claude 身份核验](https://support.claude.com/en/articles/14328960-identity-verification-on-claude) · [v2fly Anthropic](https://github.com/v2fly/domain-list-community/blob/master/data/anthropic)
 - 成功读取 OpenAI 官方语音快照，标记时间 `2026-11-16T01:33:53.175979+00:00`。411 个 IPv4 /32 目的地址，新增 9 个，无移除（9/10）。主表从 634 条增至 660 条，独立可选 Anthropic 共享表为 12 条。语法与差集已核对，设备实际出口仍需在 Loon 请求记录内验证。[OpenAI 语音 JSON](https://openai.com/chatgpt-voice.json)
+
+## 2026-11-23 — XiaoHongShu.list
+
+- 社区基线：[blackmatrix7 的 Loon 小红书清单](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Loon/XiaoHongShu/XiaoHongShu.list)（核对时的文件 blob 为 `e352f70386d6523fbba5fe9bb8e8f535fd07d6a4`），保留 `fengkongcloud.com`、`xhscdn.com`、`xhscdn.net` 和 `xiaohongshu.com`。
+- `rednote.com`：在小红书网页版流量中观察到 `www.rednote.com` 和 `webapi.rednote.com`。使用后缀规则覆盖主页、API 和其他同域子域名。
+- `rednotecdn.com`：在同一次网页流量中观察到多个该域下的静态资源主机。使用后缀规则覆盖同一 CDN 域下的资源。
+- 来源是社区规则与 Safari/Loon 请求的域名核对。规则覆盖已通过文本检查，客户端导入及实际分流需要另外验证。

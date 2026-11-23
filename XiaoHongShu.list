@@ -1,0 +1,12 @@
+# XiaoHongShu / RedNote for Loon
+# Revision: 2026-11-23-xiaohongshu-1
+# Suggested subscription policy: DIRECT
+# Community baseline: https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Loon/XiaoHongShu/XiaoHongShu.list
+# RedNote web, API and CDN suffixes: observed in Safari traffic.
+
+DOMAIN-SUFFIX,fengkongcloud.com
+DOMAIN-SUFFIX,rednote.com
+DOMAIN-SUFFIX,rednotecdn.com
+DOMAIN-SUFFIX,xhscdn.com
+DOMAIN-SUFFIX,xhscdn.net
+DOMAIN-SUFFIX,xiaohongshu.com

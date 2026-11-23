@@ -26,6 +26,7 @@ Loon 官方订阅规则说明：https://nsloon.app/docs/Rule/sub_rule/
 | --- | --- |
 | [AI-Suite.list](AI-Suite.list) | 可订阅规则，基于用户现用清单 |
 | [Anthropic-Shared.list](Anthropic-Shared.list) | Anthropic 共享依赖补充（可选，精确主机） |
+| [XiaoHongShu.list](XiaoHongShu.list) | 小红书 / RedNote 独立直连订阅 |
 | [SOURCES.md](SOURCES.md) | 来源、核验状态和维护判据 |
 | [CHANGELOG.md](CHANGELOG.md) | 每次变更原因与验证情况 |
 
@@ -89,3 +90,9 @@ https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Anthropic-Shared
 插件自选地址、第三方 MCP、外部 OAuth、用户输入的网址及特定 googlesource Gerrit 检出等仍可能产生额外请求；此补充不保证任意用法全链路同出口，也不约束 Anthropic 云端服务器自己发起的网络请求。无需为此修改手机证书或开启 HTTPS 解密。
 
 来源：[Claude Code 官方网络要求](https://code.claude.com/docs/en/network-config)、[Desktop 官方网络要求](https://code.claude.com/docs/en/desktop)。
+
+## 小红书 / RedNote 直连
+
+在 Loon 的远程规则中单独订阅 [XiaoHongShu.list 原始文件](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/XiaoHongShu.list)，将策略设为 `DIRECT`。如果已订阅同用途的社区清单，可替换该订阅的地址。
+
+规则按域名后缀覆盖小红书站点、API 和静态资源 CDN。更新后在 Safari 重新打开小红书，在 Loon 检查 `webapi.rednote.com:443` 的新请求是否命中此订阅并走 `DIRECT`。这份订阅与 AI Suite 分开绑定。
