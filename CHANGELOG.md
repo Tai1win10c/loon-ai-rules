@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2026-11-23 — 新增小红书 / RedNote 直连订阅
+
+- 新增独立的 `XiaoHongShu.list`。继承社区清单并补上 `rednote.com` 与 `rednotecdn.com`。
+- 使用域名后缀匹配，绑定 `DIRECT` 后覆盖已观察到的小红书主页、API 和静态资源请求。规则文本已核对，Loon 实机命中待验证。
+
 ## 2026-11-19 — 对照 Net.Coffee 补充 Claude 和 OpenAI
 
 - 新增 11 条 OpenAI 精确主机规则，覆盖社区列出的 CDN、资产、Arkose、遥测、Crixet 及部分历史 Azure 实时推送主机。
