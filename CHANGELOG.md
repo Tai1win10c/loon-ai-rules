@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2026-11-24 — 拆分 Meta 独立订阅
+
+- 新增 `Meta-Suite.list`（31 条），覆盖 Meta AI、Muse、Meta Account、Facebook、Instagram、Messenger、Threads、WhatsApp 及 Quest / Oculus。包含可追溯的精确第三方中继、验证与诊断主机。
+- 从 `AI-Suite.list` 移除已迁移的 10 条 Meta 规则，主表为 650 条。原主表订阅用户需另启用 Meta 订阅。
+
 ## 2026-11-23 — 新增小红书 / RedNote 直连订阅
 
 - 新增独立的 `XiaoHongShu.list`。继承社区清单并补上 `rednote.com` 与 `rednotecdn.com`。
