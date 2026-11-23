@@ -2,7 +2,7 @@
 
 面向个人固定出口分流的 AI 服务远程规则集。首次发布：2026-10-27。
 
-当前版本：**2026-11-19-netcoffee-1**。有效规则 **660 条**（本轮补充 Claude 与 OpenAI 规则，并更新 ChatGPT 语音快照）；详见 CHANGELOG.md。
+当前版本：**2026-11-24-meta-split-1**。有效规则 **650 条**（Meta 条目迁移至独立订阅）；详见 CHANGELOG.md。
 
 范围：排除中国来源 AI，已移除 TRAE 及按项目来源口径移除的 Dify。Dify 有美国运营主体，此处按项目起源分类，不等同于公司注册地判断；来源说明见 SOURCES.md。
 
@@ -26,6 +26,7 @@ Loon 官方订阅规则说明：https://nsloon.app/docs/Rule/sub_rule/
 | --- | --- |
 | [AI-Suite.list](AI-Suite.list) | 可订阅规则，基于用户现用清单 |
 | [Anthropic-Shared.list](Anthropic-Shared.list) | Anthropic 共享依赖补充（可选，精确主机） |
+| [Meta-Suite.list](Meta-Suite.list) | Meta AI、社交应用与设备的独立订阅 |
 | [XiaoHongShu.list](XiaoHongShu.list) | 小红书 / RedNote 独立直连订阅 |
 | [SOURCES.md](SOURCES.md) | 来源、核验状态和维护判据 |
 | [CHANGELOG.md](CHANGELOG.md) | 每次变更原因与验证情况 |
@@ -58,20 +59,20 @@ ChatGPT Voice 使用 2026-11-19 获取的 OpenAI 官方 JSON 快照（上游日�
 手动更新 Loon 中该远程规则订阅，查看已下载规则是否包含：
 
 ```text
-# Revision: 2026-11-19-netcoffee-1
+# Revision: 2026-11-24-meta-split-1
 DOMAIN,openaicom.imgix.net
 IP-CIDR6,2607:6bc0::/48,no-resolve
 ```
 
-若界面隐藏注释，可搜索 `DOMAIN,openaicom.imgix.net`。当前文本含 660 条有效规则，注释不计入；客户端显示数量可能因处理方式不同而不同，可用上述规则核对。原始地址保持不变，无须换 URL。
+若界面隐藏注释，可搜索 `DOMAIN,openaicom.imgix.net`。当前文本含 650 条有效规则，注释不计入；客户端显示数量可能因处理方式不同而不同，可用上述规则核对。原始地址保持不变，无须换 URL。
 
-本版已纳入 meta.com、facebook.com、fbcdn.net、cdninstagram.com 等共享域名，相关非 AI 流量也会命中 IPRoyal-Chain。社区候选的实际必需性与全功能覆盖置信度为 **6/10（待实测）**；这与“文件已发布并可下载”的验证是两回事。
+Meta 访问请启用下方的独立订阅。可用 `DOMAIN-SUFFIX,meta.ai` 核对 Meta 订阅内容。
 
 本轮同步确认：搜索新增的 `claude.app`，并确认已无 `dify.ai`、`udify.app`、`trae.ai` 和 `traeapi.us` 规则。移除仅影响此 AI 远程规则集，不会自动阻断这些服务，也不保证其在本地其他规则中不再走代理。
 
 ## Anthropic 共享依赖补充
 
-核心域名已在 AI-Suite.list 中。可按需启用独立补充文件 **Anthropic-Shared.list**，版本 **2026-11-02-anthropic-shared-1**，共 **12 条精确 DOMAIN 规则**；主文件为 660 条。该文件不独立替代主文件。
+核心域名已在 AI-Suite.list 中。可按需启用独立补充文件 **Anthropic-Shared.list**，版本 **2026-11-02-anthropic-shared-1**，共 **12 条精确 DOMAIN 规则**；主文件为 650 条。该文件不独立替代主文件。
 
 如需将这些共享请求也统一出口，在 Loon 中另加远程规则地址，并与主文件都绑定到同一个 IPRoyal-Chain 策略：
 
@@ -96,3 +97,11 @@ https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Anthropic-Shared
 在 Loon 的远程规则中单独订阅 [XiaoHongShu.list 原始文件](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/XiaoHongShu.list)，将策略设为 `DIRECT`。如果已订阅同用途的社区清单，可替换该订阅的地址。
 
 规则按域名后缀覆盖小红书站点、API 和静态资源 CDN。更新后在 Safari 重新打开小红书，在 Loon 检查 `webapi.rednote.com:443` 的新请求是否命中此订阅并走 `DIRECT`。这份订阅与 AI Suite 分开绑定。
+
+## Meta 独立订阅
+
+Meta AI、Muse、AI 眼镜云端、Facebook、Messenger、Instagram、Threads、WhatsApp、Quest / Oculus / Horizon 与共享账号和素材域名合计 **31 条**。此前主表里的 Meta 条目已迁移。原来只订阅主表的设备，请先添加并启用 Meta 订阅，再刷新主表。推荐将两份订阅绑定到同一 `IPRoyal-Chain`，Meta 订阅排在其他宽泛社交、CDN 或兜底规则之前。
+
+https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Meta-Suite.list
+
+启用后，普通 Facebook、Instagram 视频、WhatsApp 媒体和 Quest 下载也可能走该策略。域名规则覆盖已知目标；语音/视频通话、固件和语言包的实际连接与速度需用设备请求记录确认。眼镜通过临时 Wi‑Fi 进行的本地传输仍由手机和眼镜处理。

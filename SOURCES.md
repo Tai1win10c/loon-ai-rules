@@ -156,3 +156,11 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - `rednote.com`：在小红书网页版流量中观察到 `www.rednote.com` 和 `webapi.rednote.com`。使用后缀规则覆盖主页、API 和其他同域子域名。
 - `rednotecdn.com`：在同一次网页流量中观察到多个该域下的静态资源主机。使用后缀规则覆盖同一 CDN 域下的资源。
 - 来源是社区规则与 Safari/Loon 请求的域名核对。规则覆盖已通过文本检查，客户端导入及实际分流需要另外验证。
+
+## 2026-11-24 — Meta 独立订阅
+
+- Meta Account 官方公告确认 Facebook、Instagram、Messenger、Threads、Meta AI、眼镜及 Quest 共用账号体系，WhatsApp 接入可选。Threads 从 threads.net 迁往 threads.com，保留两者覆盖迁移入口。[Meta Account](https://about.fb.com/news/2026/04/meta-account/) · [Threads](https://about.fb.com/news/2025/04/new-features-threads-web-experience/)
+- 交叉对照 GitHub 的 v2fly Meta 及应用清单、blackmatrix7 Loon 清单、MetaCubeX 规则项目，以及 Netify 与 WhatsApp Web 响应头记录。采用活跃服务域、短链及可追溯 CDN/附件域。社区清单中的拼写变体、历史品牌防御域和全量共享 CDN 不纳入。Quest Graph、CDN 与企业网络说明用于核对设备相关后缀。[v2fly](https://github.com/v2fly/domain-list-community/tree/master/data) · [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Loon) · [MetaCubeX](https://github.com/MetaCubeX/meta-rules-dat) · [Netify](https://www.netify.ai/resources/domains/meta.com) · [Quest 网络](https://help.managexr.com/en/articles/6994017-network-requirements) · [WhatsApp Web 响应头](https://whogetsmydata.com/website/web.whatsapp.com)
+- 第三方只收精确主机。Fastly 中继见 Instagram 客户端静态分析与 WhatsApp Web 响应头，配置主机见 Muse Web 脚本扫描。Cloudflare 中继见 Facebook 网页策略记录。Meta 官方确认眼镜 Private Processing 使用 Fastly 或 Cloudflare，但未把这些精确主机指派给眼镜固件或语言包。网页上的 WhatsApp Arkose 主机是可见的验证候选，当前触发条件待核验（6/10）。[Instagram 客户端分析](https://github.com/akitaonrails/instagram-analysis/blob/main/docs/04-network-endpoints.md) · [Muse 扫描](https://whogetsmydata.com/website/muse.ai) · [Facebook 扫描](https://whogetsmydata.com/website/facebook.com) · [Meta 工程文档](https://engineering.fb.com/2026/09/23/security/private-processing-meta-ai-glasses/)
+- Meta AI Sentry 精确主机见公开网页响应头和本次实机请求。它用于浏览器诊断和安全报告，无法据此判定是聊天页故障原因。统一策略同时覆盖一般社交流量与设备下载，实际传输和端到端覆盖待验证（6/10）。[Meta AI 网页扫描](https://whogetsmydata.com/website/meta.ai) · [Ray-Ban 官方说明](https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses)
+- 从主表迁移 10 条 Meta 规则，原两个 Instagram 入口由独立表的 instagram.com 后缀覆盖。主表 650 条，Meta 表 31 条，Anthropic 可选表 12 条。
