@@ -164,3 +164,9 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - 第三方只收精确主机。Fastly 中继见 Instagram 客户端静态分析与 WhatsApp Web 响应头，配置主机见 Muse Web 脚本扫描。Cloudflare 中继见 Facebook 网页策略记录。Meta 官方确认眼镜 Private Processing 使用 Fastly 或 Cloudflare，但未把这些精确主机指派给眼镜固件或语言包。网页上的 WhatsApp Arkose 主机是可见的验证候选，当前触发条件待核验（6/10）。[Instagram 客户端分析](https://github.com/akitaonrails/instagram-analysis/blob/main/docs/04-network-endpoints.md) · [Muse 扫描](https://whogetsmydata.com/website/muse.ai) · [Facebook 扫描](https://whogetsmydata.com/website/facebook.com) · [Meta 工程文档](https://engineering.fb.com/2026/09/23/security/private-processing-meta-ai-glasses/)
 - Meta AI Sentry 精确主机见公开网页响应头和本次实机请求。它用于浏览器诊断和安全报告，无法据此判定是聊天页故障原因。统一策略同时覆盖一般社交流量与设备下载，实际传输和端到端覆盖待验证（6/10）。[Meta AI 网页扫描](https://whogetsmydata.com/website/meta.ai) · [Ray-Ban 官方说明](https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses)
 - 从主表迁移 10 条 Meta 规则，原两个 Instagram 入口由独立表的 instagram.com 后缀覆盖。主表 650 条，Meta 表 31 条，Anthropic 可选表 12 条。
+
+## 2026-11-24 — Gemini Notebook Enterprise 和 Kiro 例行核查
+
+- 新增 `notebook.cloud.google.com`、`notebook.cloud.google` 和 `notebooklm.cloud.google` 精确规则（9/10）。Google 官方说明从 11 月 16 日起分别迁移 Google Identity 与 Workforce Identity Federation 入口，并建议保留新旧地址。旧 `notebooklm.cloud.google.com` 已覆盖。Gemini Enterprise 内嵌路径使用共享 `vertexaisearch.cloud.google.com`，本轮不按整主机扩入。[Google 发布说明](https://docs.cloud.google.com/gemini/enterprise/docs/release-notes)
+- 新增 Kiro 专用后缀 `kiro.aws.dev`（用途 9/10），Kiro 11 月 18 日版官方文档列为遥测用途；已有 `kiro.dev` 覆盖客户端认证、核心 API、更新和资产子域。保持 AWS 通用登录、CAPTCHA、插件仓库及付费平台的现有分流范围。[Kiro 网络文档](https://kiro.dev/docs/privacy-and-security/firewalls/)
+- OpenAI 官方语音快照于 2026-11-24 读取成功，上游时间 `2026-11-16T01:33:53.175979+00:00`，411 个 IPv4 /32 与仓库逐项一致。主表 654 条，Anthropic 可选表 12 条，Meta 独立表 31 条。[OpenAI 语音 JSON](https://openai.com/chatgpt-voice.json)
