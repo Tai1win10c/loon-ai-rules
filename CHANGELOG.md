@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2026-11-24 — 补充 Gemini Notebook Enterprise 与 Kiro 端点
+
+- Gemini Notebook Enterprise 增加 3 条精确主机规则，覆盖 Google Identity 与 Workforce Identity Federation 迁移地址。
+- Kiro 增加专用遥测域名后缀 `kiro.aws.dev`。主表 654 条。官方语音快照 411 条，经回读对比一致。
+
 ## 2026-11-24 — 拆分 Meta 独立订阅
 
 - 新增 `Meta-Suite.list`（31 条），覆盖 Meta AI、Muse、Meta Account、Facebook、Instagram、Messenger、Threads、WhatsApp 及 Quest / Oculus。包含可追溯的精确第三方中继、验证与诊断主机。

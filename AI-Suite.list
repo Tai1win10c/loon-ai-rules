@@ -1,6 +1,6 @@
 # AI Suite for Loon
 # Published: 2026-10-27
-# Revision: 2026-11-24-meta-split-1
+# Revision: 2026-11-24-endpoints-1
 # Scope: exclude China-origin AI products, including TRAE and Dify (origin-based).
 # User-supplied baseline, not an exhaustive or fully reverified allowlist.
 # Bind subscription policy to IPRoyal-Chain in Loon.
@@ -186,6 +186,9 @@ DOMAIN-SUFFIX,notebook.google.com
 DOMAIN-SUFFIX,notebooklm.cloud.google.com
 DOMAIN-SUFFIX,notebooklm.google
 DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN,notebook.cloud.google.com
+DOMAIN,notebook.cloud.google
+DOMAIN,notebooklm.cloud.google
 
 # > Google Gemini shared dependencies — also affect non-AI traffic
 DOMAIN,apis.google.com
@@ -249,6 +252,7 @@ DOMAIN,oauth.account.jetbrains.com
 DOMAIN-SUFFIX,kiro.dev
 DOMAIN,q.eu-central-1.amazonaws.com
 DOMAIN,q.us-east-1.amazonaws.com
+DOMAIN-SUFFIX,kiro.aws.dev
 
 # > Microsoft Copilot
 DOMAIN-SUFFIX,copilot.cloud.microsoft
