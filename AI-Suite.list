@@ -1,6 +1,6 @@
 # AI Suite for Loon
 # Published: 2026-10-27
-# Revision: 2026-11-24-endpoints-1
+# Revision: 2026-12-01-endpoints-1
 # Scope: exclude China-origin AI products, including TRAE and Dify (origin-based).
 # User-supplied baseline, not an exhaustive or fully reverified allowlist.
 # Bind subscription policy to IPRoyal-Chain in Loon.
@@ -9,12 +9,23 @@
 # Meta services are in the separate Meta-Suite.list subscription.
 
 # > Apple Intelligence / Siri ChatGPT
+DOMAIN,api-siri-prod.apple.com
 DOMAIN,apple-relay.apple.com
 DOMAIN,apple-relay.cloudflare.com
 DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,apple-relay.mask.apple-dns.net
 DOMAIN,cp4.cloudflare.com
 DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,guzzoni.apple.com
+DOMAIN,mask-api.fe.apple-dns.net
+DOMAIN,mask-api.icloud.com
+DOMAIN,mask-h2.icloud.com
+DOMAIN,mask-t.apple-dns.net
+DOMAIN,mask.apple-dns.net
+DOMAIN,mask.icloud.com
+DOMAIN,seed.siri.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN,wps.apple.com
 
 # > Augment
 DOMAIN-SUFFIX,augment.com
@@ -44,25 +55,30 @@ DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,production-openaicom-storage.azureedge.net
 
 # > ChatGPT shared dependencies — also affect non-AI traffic
-DOMAIN,cdn.workos.com
+DOMAIN,openai.auth0.com
+DOMAIN-SUFFIX,workos.com
+DOMAIN-SUFFIX,workoscdn.com
+DOMAIN-SUFFIX,authkit.app
+DOMAIN,workos.imgix.net
 DOMAIN,browser-intake-datadoghq.com
-DOMAIN,client-api.arkoselabs.com
-DOMAIN,openai-api.arkoselabs.com
+DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,rum.browser-intake-datadoghq.com
+DOMAIN-SUFFIX,arkoselabs.com
 DOMAIN,challenges.cloudflare.com
 DOMAIN-SUFFIX,ct.sendgrid.net
-DOMAIN,forwarder.workos.com
-DOMAIN,frontend-apps-multi-region.workos.com
 DOMAIN,humb.apple.com
-DOMAIN,images.workoscdn.com
 DOMAIN-SUFFIX,intercom.io
 DOMAIN-SUFFIX,intercomcdn.com
-DOMAIN,js.stripe.com
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripe.network
+DOMAIN-SUFFIX,featuregates.org
+DOMAIN-SUFFIX,featureassets.org
+DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,prodregistryv2.org
 DOMAIN,o207216.ingest.sentry.io
 DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
-DOMAIN,rum.browser-intake-datadoghq.com
-DOMAIN,setup.workos.com
-DOMAIN,workos.imgix.net
 
 # > ChatGPT Web PubSub — community-reported historical hosts
 DOMAIN,chatgpt-async-webps-prod-eastus-17.webpubsub.azure.com
@@ -92,6 +108,7 @@ DOMAIN-SUFFIX,cohere.ai
 DOMAIN-SUFFIX,cohere.com
 
 # > Cursor
+DOMAIN-SUFFIX,anysphere.inc
 DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursor.com
@@ -191,6 +208,9 @@ DOMAIN,notebook.cloud.google
 DOMAIN,notebooklm.cloud.google
 
 # > Google Gemini shared dependencies — also affect non-AI traffic
+DOMAIN,accountcapabilities-pa.googleapis.com
+DOMAIN,accounts.google.com
+DOMAIN,alkaliapps-pa.clients6.google.com
 DOMAIN,apis.google.com
 DOMAIN,content-autofill.googleapis.com
 DOMAIN,csp.withgoogle.com
@@ -206,9 +226,15 @@ DOMAIN,lh3.googleusercontent.com
 DOMAIN,lh5.googleusercontent.com
 DOMAIN,maps.googleapis.com
 DOMAIN,maps.gstatic.com
+DOMAIN,myaccount.google.com
+DOMAIN,oauth2.googleapis.com
+DOMAIN,oauthaccountmanager.googleapis.com
 DOMAIN,ogs.google.com
 DOMAIN,optimizationguide-pa.googleapis.com
+DOMAIN,people-pa.googleapis.com
 DOMAIN,play.google.com
+DOMAIN-SUFFIX,recaptcha.net
+DOMAIN,signaler-pa.clients6.google.com
 DOMAIN,ssl.gstatic.com
 DOMAIN,streetviewpixels-pa.googleapis.com
 
@@ -222,8 +248,11 @@ DOMAIN-SUFFIX,jules.google
 DOMAIN-SUFFIX,jules.google.com
 DOMAIN,jules.googleapis.com
 
-# > Google Labs / Project Genie
-DOMAIN,labs.google
+# > Google Labs / Project Genie / Stitch / Firebase Studio
+DOMAIN-SUFFIX,labs.google
+DOMAIN,stitch.withgoogle.com
+DOMAIN-SUFFIX,idx.google.com
+DOMAIN,studio.firebase.google.com
 
 # > Google Opal
 DOMAIN,appcatalyst.pa.googleapis.com
@@ -275,6 +304,8 @@ DOMAIN-SUFFIX,openrouter.ai
 # > Perplexity AI
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,pplx.ai
+DOMAIN-SUFFIX,pplx.com
+DOMAIN,perplexity.auth0.com
 
 # > Sora
 DOMAIN-SUFFIX,sora.com
@@ -282,6 +313,7 @@ DOMAIN-SUFFIX,sora.com
 # > Windsurf
 DOMAIN-SUFFIX,codeium.com
 DOMAIN-SUFFIX,codeiumdata.com
+DOMAIN-SUFFIX,exafunction.com
 DOMAIN-SUFFIX,windsurf.com
 
 # > Zed
@@ -719,9 +751,7 @@ IP-CIDR,9.205.94.184/32,no-resolve
 # Sources: SOURCES.md; broader shared routing approved by owner.
 
 # > ChatGPT Voice community candidates
-DOMAIN-SUFFIX,chatgpt.livekit.cloud
-DOMAIN-SUFFIX,host.livekit.cloud
-DOMAIN-SUFFIX,turn.livekit.cloud
+DOMAIN-SUFFIX,livekit.cloud
 
 # > Claude community candidates
 DOMAIN-SUFFIX,claude.dev
@@ -768,9 +798,10 @@ DOMAIN-SUFFIX,grazie.ai
 DOMAIN,sydney.bing.com
 
 # > Grok community candidates
-DOMAIN,grok.x.com
 # X account sign-in; also matches ordinary X web traffic.
-DOMAIN,x.com
+DOMAIN-SUFFIX,x.com
+DOMAIN-SUFFIX,twitter.com
+DOMAIN-SUFFIX,twimg.com
 DOMAIN-SUFFIX,grok-sandbox.com
 DOMAIN-SUFFIX,groksupport.com
 DOMAIN-SUFFIX,groktpcontent.com

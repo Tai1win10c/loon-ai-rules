@@ -1,5 +1,15 @@
 # 变更记录
 
+## 2026-12-01 — 补齐认证/支付风控/Google 资格校验及 Meta 核心基础设施
+
+- `AI-Suite.list` 更新至 `2026-12-01-endpoints-1`（共 685 条有效规则，0 重复、0 冗余）：
+  - **Google 登录与 AI 资格校验**：补入 `accounts.google.com`、`myaccount.google.com`、`oauth2.googleapis.com`、`oauthaccountmanager.googleapis.com`、`accountcapabilities-pa.googleapis.com`、`people-pa.googleapis.com`、`signaler-pa.clients6.google.com`、`alkaliapps-pa.clients6.google.com` 与 `recaptcha.net`；刻意不纳入 `accounts.youtube.com`，避免与 YouTube 高速分流策略耦合拖慢 4K/8K 视频。
+  - **Stripe Radar / 认证 / 验证码 / 地区锁**：将 `js.stripe.com` 升级为 `stripe.com` 与 `stripe.network`；补入 `openai.auth0.com`、`perplexity.auth0.com`，将 WorkOS 与 Arkose 收敛为 `workos.com`、`workoscdn.com`、`authkit.app`、`arkoselabs.com`；补入 Statsig（`featuregates.org`、`featureassets.org`、`statsigapi.net`、`prodregistryv2.org`）、Claude US5 Datadog 遥测主机及 `livekit.cloud` 整域后缀。
+  - **Apple Intelligence / PCC & 其他 AI 补齐**：合入 Siri / Private Cloud Compute 关键域名（`guzzoni.apple.com`、`smoot.apple.com`、`mask*.icloud.com`、`mask*.apple-dns.net` 等 11 条）；补齐 Cursor `anysphere.inc`、Windsurf `exafunction.com`、Perplexity `pplx.com`、Google Labs 后缀及 `stitch.withgoogle.com` / `idx.google.com` / `studio.firebase.google.com`；将 Grok 关联的 `x.com` 升级为后缀并补入 `twitter.com` / `twimg.com`（同步移除已被覆盖的冗余 `grok.x.com`）。
+- `Meta-Suite.list` 更新至 `2026-12-01-meta-1`（共 58 条有效规则）：
+  - 新增 `tfbnw.net`、`fbinfra.net`、`fbcdn.com`、`accountkit.com`、`llamameta.net`、`wit.ai`、`metaquest.com`、`workplace.com` 8 条域名后缀。
+  - 新增 19 条 Meta 官方 AS32934 IPv4 网段（`IP-CIDR,...,no-resolve`），覆盖 WhatsApp / Messenger 直连裸 IP 通道且不依赖客户端 ASN 数据库。
+
 ## 2026-11-24 — 补充 Gemini Notebook Enterprise 与 Kiro 端点
 
 - Gemini Notebook Enterprise 增加 3 条精确主机规则，覆盖 Google Identity 与 Workforce Identity Federation 迁移地址。
