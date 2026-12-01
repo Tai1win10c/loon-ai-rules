@@ -177,3 +177,9 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - **Stripe Radar 与 SSO / 验证码 / 地区锁**：由单一 `js.stripe.com` 扩展为 `stripe.com`、`stripe.network`（覆盖 `m.stripe.network` 反欺诈指纹与上报）；WorkOS（`workos.com`、`workoscdn.com`、`authkit.app`）、Arkose（`arkoselabs.com`）、Auth0（`openai.auth0.com`、`perplexity.auth0.com`）、Statsig（`featuregates.org`、`featureassets.org`、`statsigapi.net`、`prodregistryv2.org`）、LiveKit（`livekit.cloud`）与 US5 Datadog 遥测按服务登录/风控一致性纳入。
 - **Apple Intelligence / 各服务遗漏与去重**：补入 Apple PCC 与 Siri 域名、`anysphere.inc`、`exafunction.com`、`pplx.com`、Google Labs/Stitch/IDX/Firebase Studio 及 X/Twitter 登录域名（移除被 `DOMAIN-SUFFIX,x.com` 覆盖的精确 `grok.x.com`）。主表共 685 条有效规则。
 - **Meta 底层与 AS32934 裸 IP**：`Meta-Suite.list` 补入 `tfbnw.net`、`fbinfra.net`、`fbcdn.com`、`accountkit.com`、`llamameta.net`、`wit.ai`、`metaquest.com`、`workplace.com` 及 19 条 AS32934 官方 IPv4 `no-resolve` 网段，共 58 条有效规则。
+
+## 2026-12-01 — 官方语音快照与 Anthropic 共享规则复核
+
+- 2026-12-01 读取 OpenAI 官方 JSON。上游时间为 2026-11-24T19:31:46.967853+00:00，与上一版逐条比较，新增 33 个 IPv4 /32、无移除，语音快照共 444 个。保留 `no-resolve`；UDP 和代理线路的实际可用性仍需在客户端验证。[官方语音 JSON](https://openai.com/chatgpt-voice.json)
+- `http-intake.logs.us5.datadoghq.com` 和 `browser-intake-us5-datadoghq.com` 是 Claude Code 官方列出的可选遥测主机（9/10）。从主表去除与 `Anthropic-Shared.list` 重复的两条。OpenAI 网络文档中的 `rum.browser-intake-datadoghq.com` 及主表其他 OpenAI 遥测条目保留。[Claude Code 网络文档](https://code.claude.com/docs/en/network-config) · [OpenAI 网络文档](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)
+- 主表 716 条、Anthropic 可选表 12 条、Meta 独立表 58 条。普通 Bing 搜索精确规则仍未纳入，其他 Copilot 规则保持现状。
