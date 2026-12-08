@@ -183,3 +183,11 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - 2026-12-01 读取 OpenAI 官方 JSON。上游时间为 2026-11-24T19:31:46.967853+00:00，与上一版逐条比较，新增 33 个 IPv4 /32、无移除，语音快照共 444 个。保留 `no-resolve`；UDP 和代理线路的实际可用性仍需在客户端验证。[官方语音 JSON](https://openai.com/chatgpt-voice.json)
 - `http-intake.logs.us5.datadoghq.com` 和 `browser-intake-us5-datadoghq.com` 是 Claude Code 官方列出的可选遥测主机（9/10）。从主表去除与 `Anthropic-Shared.list` 重复的两条。OpenAI 网络文档中的 `rum.browser-intake-datadoghq.com` 及主表其他 OpenAI 遥测条目保留。[Claude Code 网络文档](https://code.claude.com/docs/en/network-config) · [OpenAI 网络文档](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)
 - 主表 716 条、Anthropic 可选表 12 条、Meta 独立表 58 条。普通 Bing 搜索精确规则仍未纳入，其他 Copilot 规则保持现状。
+
+## 2026-12-08 — 语音与模型目录更新
+
+- [OpenAI 官方语音 JSON](https://openai.com/chatgpt-voice.json)：2026-12-08 读取，上游时间 2026-12-08T00:33:20.149799+00:00；849 个唯一 IPv4 /32，增加 405 个，无移除。保留 no-resolve。
+- [GitHub Copilot 官方允许列表](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference) 2026-12-08 读取：Foundry Local 本地语音识别模型目录使用 ai.azure.com、api.catalog.azureml.ms、*.api.azureml.ms；增加两条精确规则和一条后缀。置信度 9/10，Azure 共享模型目录也可能服务其他应用；区域 Blob 下载账号仍待确定，未扩大整个 Blob 后缀。
+- [v2fly 社区 OpenAI 清单](https://github.com/v2fly/domain-list-community/blob/3b638b55da25c985a89e9e00fe124030dea87eab/data/openai)（2026-12-05 提交快照，12-08 直接读取）：新增精确主机 o207216.ingest.us.sentry.io，社区标记为遥测/广告，实际客户端用途置信度 6/10，未验证运行时；只匹配此 Sentry 项目主机，不覆盖整个 Sentry。
+- 官方 Claude 网络文档所列 Artifacts 共享库继续由现有规则覆盖；主表与可选表保持独立。Google Gemini 官方 12-03 更新清单中的普通搜索、YouTube、广告及通用分析域名暂不扩大，以免影响原有分流；其他未确认同名域名暂留候选。
+- 主表 1125 条、Anthropic 可选 12 条、Meta 58 条；www.bing.com 精确规则已不存在。
