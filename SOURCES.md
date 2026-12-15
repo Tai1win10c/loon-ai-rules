@@ -191,3 +191,19 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - [v2fly 社区 OpenAI 清单](https://github.com/v2fly/domain-list-community/blob/3b638b55da25c985a89e9e00fe124030dea87eab/data/openai)（2026-12-05 提交快照，12-08 直接读取）：新增精确主机 o207216.ingest.us.sentry.io，社区标记为遥测/广告，实际客户端用途置信度 6/10，未验证运行时；只匹配此 Sentry 项目主机，不覆盖整个 Sentry。
 - 官方 Claude 网络文档所列 Artifacts 共享库继续由现有规则覆盖；主表与可选表保持独立。Google Gemini 官方 12-03 更新清单中的普通搜索、YouTube、广告及通用分析域名暂不扩大，以免影响原有分流；其他未确认同名域名暂留候选。
 - 主表 1125 条、Anthropic 可选 12 条、Meta 58 条；www.bing.com 精确规则已不存在。
+
+## 2026-12-15 — 语音、登录、媒体及 WebSocket
+
+- 12 月 15 日重新获取 [OpenAI 语音 JSON](https://openai.com/chatgpt-voice.json)。上游时间为 2026-12-11T18:32:40.905095+00:00。859 个唯一 IPv4 /32，较前版增 22、减 12。保持 no-resolve。
+- [Claude Code 网络文档](https://code.claude.com/docs/en/network-config)及 [Claude Desktop 网络文档](https://code.claude.com/docs/en/desktop)均列出 hcaptcha.com 及其子域，供登录浏览器验证使用（9/10）。加入独立可选表。该后缀也涵盖其他使用 hCaptcha 的站点。已覆盖的 Cloudflare 精确主机和 Claude 核心域名沿用原规则。
+- Google Cloud [Gemini Live 指南](https://docs.cloud.google.com/gemini/platform/models/live-api/start-manage-session)及 [Google Skills 源码](https://github.com/google/skills/blob/main/skills/cloud/gemini-live-api/references/client_server_messages.md)确认 us-central1-aiplatform.googleapis.com 和 europe-west4-aiplatform.googleapis.com 为区域 WebSocket 的已公开示例（9/10）。精确主机也匹配相应区域的 Vertex AI API。
+- [Google Labs Stitch SDK 示例](https://github.com/google-labs-code/stitch-sdk/blob/main/README.md)直接使用 stitch.googleapis.com 作为 MCP 端点，[Stitch 文档](https://stitch.withgoogle.com/docs/mcp/setup)跳转至 stitch.google.com。两条均精确匹配（9/10）。
+- [NotebookLM 社区开发者调查](https://github.com/teng-lin/notebooklm-py/blob/main/docs/android/live-session-static-evidence.md)（2026-10-24 至 25，12 月 15 日读取 blob e321e796a9695f548f514742b2784c6fe6fcfd6b）提供 Android 客户端 labstailwind.pa.googleapis.com 音频 gRPC 证据（8/10），精确匹配。
+- [v2fly Google DeepMind 规则](https://github.com/v2fly/domain-list-community/blob/master/data/google-deepmind)（12 月 15 日读取 blob d90b672ab1fd785f2cb3da7703b02d2c6f972507）收录 appsgenaiserver-pa.clients.google.com、appsgenaiserver-pa.clients6.google.com 和 appsgenaiserver-pa.googleapis.com。用途归为 Gemini 的 Workspace 侧栏（社区证据，7/10），精确规则会覆盖各 Workspace 应用在这些主机上的侧栏请求。
+- [Devin Desktop 官方 FAQ](https://docs.devin.ai/desktop/devin-desktop-faq)列出 Windsurf 更名后的 static.devin.ai、app.devin.ai、api.devin.ai 和 docs.devin.ai，分别用于桌面相关服务、会话及资源、API 和 ACP 实时 WebSocket、文档（9/10）。精确主机也服务同平台的 Devin 客户端。
+- [Kiro Issue #12013](https://github.com/kirodotdev/Kiro/issues/12013)（2026-10-18，12 月 15 日复查）记录 Google 登录重定向使用 kiro-prod-us-east-1.auth.us-east-1.amazoncognito.com，与 [Kiro 官方网络文档](https://kiro.dev/docs/privacy-and-security/firewalls/)的第三方登录架构一致（9/10）。只纳入该租户主机。
+- [Muse 社区路由核查](https://github.com/Ysan-one/shadowrocket-config/blob/main/docs/meta-routing-audit.md)（2026-09-21）读取公开页面 CSP，并列出 ecto1usercontent.com 与 meta-agents-apps.workers.dev。[独立社区配置](https://gist.github.com/luwa61780/8fe1ccc324e77b6511192ee684abdc93)（2026-11-16 更新）也收录两者。域名关联 8/10，实际请求及必需性 6/10。纳入后者的精确主机及前者的后缀；可能连同其他 Muse 内容和内嵌应用走同策略。
+- [Grok Build 登录文档](https://docs.grok.com/x-subscription/sign-in-domains)确认 accounts.spacexsi.com 接替旧认证入口，用于 Cursor 后续品牌的登录（10/10）。此精确主机也承载使用同一身份系统的登录。
+- [v2fly PR #4444](https://github.com/v2fly/domain-list-community/pull/4444)（2026-12-12 合并）增加 Antigravity 静态主机及 Android Studio Gemini、AI Studio 域名别名。antigravity.static.usercontent.goog 另有 [Google 开发者论坛](https://discuss.ai.google.dev/t/bug-mobile-web-scrollbar-jumps-on-closing-review-drawer-scrolls-to-top-and-when-upward-scrolling-triggers-older-message-loads/211730)资源加载证据（9/10）。aicode.clients6.google.com 有 PR 作者的访问观察（8/10）；aicode.clients.google.com 及三个 AI Studio 的 clients.google.com 别名有 PR 文件记录（用途 7/10）。各主机采用精确匹配。
+- 12 月 15 日确认 [ai.studio](https://ai.studio/) 跳转至 AI Studio 官网（9/10）；纳入裸域，保留对其用户部署子域的独立分流。
+- 主表 1156 条、Anthropic 可选表 13 条、Meta 独立表 60 条。复核 www.bing.com 精确规则仍缺席。
