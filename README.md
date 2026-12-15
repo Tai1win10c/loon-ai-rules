@@ -2,7 +2,7 @@
 
 面向个人固定出口分流的 AI 服务远程规则集。首次发布：2026-10-27。
 
-当前版本：**2026-12-08-voice-1**。有效规则 **1125 条**（更新 ChatGPT 语音、Copilot 语音模型目录及 OpenAI 社区遥测候选）；详见 CHANGELOG.md。
+当前版本：**2026-12-15-endpoints-1**。有效规则 **1156 条**（更新语音快照，并补充 Claude 共享登录、Cursor 后续登录、Google AI、Meta Muse 和 Devin Desktop 端点）；详见 CHANGELOG.md。
 
 范围：排除中国来源 AI，已移除 TRAE 及按项目来源口径移除的 Dify。Dify 有美国运营主体，此处按项目起源分类，不等同于公司注册地判断；来源说明见 SOURCES.md。
 
@@ -25,7 +25,7 @@ Loon 官方订阅规则说明：https://nsloon.app/docs/Rule/sub_rule/
 | 文件 | 用途 |
 | --- | --- |
 | [AI-Suite.list](AI-Suite.list) | 可订阅规则，基于用户现用清单 |
-| [Anthropic-Shared.list](Anthropic-Shared.list) | Anthropic 共享依赖补充（可选，精确主机） |
+| [Anthropic-Shared.list](Anthropic-Shared.list) | Anthropic 共享依赖补充（可选） |
 | [Meta-Suite.list](Meta-Suite.list) | Meta AI、社交应用与设备的独立订阅 |
 | [XiaoHongShu.list](XiaoHongShu.list) | 小红书 / RedNote 独立直连订阅 |
 | [SOURCES.md](SOURCES.md) | 来源、核验状态和维护判据 |
@@ -50,7 +50,7 @@ Loon 官方订阅规则说明：https://nsloon.app/docs/Rule/sub_rule/
 
 现有共享主机可能影响非 AI 服务流量。防火墙允许列表不能证明所有主机都必须同出口；规则集也不能保证未来新增域名、第三方请求或系统流量全部固定出口。
 
-ChatGPT Voice 使用 2026-12-08 获取的 OpenAI 官方 JSON 快照（上游日期 2026-12-08 UTC），包含 849 个 IPv4 /32 目的地址。语音 UDP、IPv6、代理链稳定性需结合实际请求另行验证。
+ChatGPT Voice 使用 2026-12-15 获取的 OpenAI 官方 JSON 快照（上游日期 2026-12-11 UTC），包含 859 个 IPv4 /32 目的地址。语音 UDP、IPv6、代理链稳定性需结合实际请求另行验证。
 
 已完成规则文本检查和发布后回读一致性验证；用户设备上的 Loon 导入及端到端覆盖尚待实际验证。无永久完整性或零泄漏保证。
 
@@ -59,13 +59,13 @@ ChatGPT Voice 使用 2026-12-08 获取的 OpenAI 官方 JSON 快照（上游日�
 手动更新 Loon 中该远程规则订阅，查看已下载规则是否包含：
 
 ```text
-# Revision: 2026-12-08-voice-1
-DOMAIN,openaicom.imgix.net
-DOMAIN-SUFFIX,stripe.network
-IP-CIDR6,2607:6bc0::/48,no-resolve
+# Revision: 2026-12-15-endpoints-1
+DOMAIN,stitch.googleapis.com
+DOMAIN,api.devin.ai
+DOMAIN,us-central1-aiplatform.googleapis.com
 ```
 
-若界面隐藏注释，可搜索 `DOMAIN,openaicom.imgix.net` 或 `DOMAIN-SUFFIX,stripe.network`。当前文本含 1125 条有效规则，注释不计入；客户端显示数量可能因处理方式不同而不同，可用上述规则核对。原始地址保持不变，无须换 URL。
+若界面隐藏注释，可搜索 `DOMAIN,stitch.googleapis.com` 或 `DOMAIN,api.devin.ai`。当前文本含 1156 条有效规则，注释不计入；客户端显示数量可能因处理方式不同而不同，可用上述规则核对。原始地址保持不变，无须换 URL。
 
 Meta 访问请启用下方的独立订阅。可用 `DOMAIN-SUFFIX,meta.ai` 核对 Meta 订阅内容。
 
@@ -73,7 +73,7 @@ Meta 访问请启用下方的独立订阅。可用 `DOMAIN-SUFFIX,meta.ai` 核�
 
 ## Anthropic 共享依赖补充
 
-核心域名已在 AI-Suite.list 中。可按需启用独立补充文件 **Anthropic-Shared.list**，版本 **2026-11-02-anthropic-shared-1**，共 **12 条精确 DOMAIN 规则**；主文件为 1125 条。该文件不独立替代主文件。
+核心域名已在 AI-Suite.list 中。可按需启用独立补充文件 **Anthropic-Shared.list**，版本 **2026-12-15-anthropic-shared-1**，共 **13 条规则（12 条精确主机和 1 条 hCaptcha 后缀）**；主文件为 1156 条。该文件不独立替代主文件。
 
 如需将这些共享请求也统一出口，在 Loon 中另加远程规则地址，并与主文件都绑定到同一个 IPRoyal-Chain 策略：
 
@@ -85,7 +85,7 @@ https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Anthropic-Shared
 
 核心认证/API/内容连接一致最值得优先保证，现已覆盖官方列出的 Anthropic 核心主机。官方对启用组织 IP 允许列表的场景明确强调 bridge.claudeusercontent.com 与核心 API 同出口。公共字体、脚本 CDN、插件下载和遥测则不等于都被要求同出口；本次是根据用户偏好扩大覆盖，不作必需性承诺。
 
-补充文件的 12 个主机分为 Artifacts JS 库、可选遥测、CLI 插件/安装/发行说明/更新主机。fonts.googleapis.com 和 fonts.gstatic.com 已在主文件，无须重复。
+补充文件覆盖登录时的 hCaptcha 浏览器验证、Artifacts JS 库、可选遥测，以及 CLI 插件、安装、发行说明和更新主机。hCaptcha 后缀也会匹配其他应用的验证码请求。fonts.googleapis.com 和 fonts.gstatic.com 已在主文件，无须重复。
 
 域名分流无法区分发起应用：github.com、raw.githubusercontent.com、registry.npmjs.org、storage.googleapis.com、cdnjs.cloudflare.com 等主机上的非 Claude 流量也会命中补充策略，可能包含大文件下载。精确 DOMAIN 不覆盖所有子域，也不会强制所有全球 CDN 走固定出口。仅启用主文件仍可保持核心 Anthropic 域名固定出口；补充文件可随时单独停用。
 
@@ -101,7 +101,7 @@ https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Anthropic-Shared
 
 ## Meta 独立订阅
 
-Meta AI、Muse、AI 眼镜云端、Facebook、Messenger、Instagram、Threads、WhatsApp、Quest / Oculus / Horizon 与共享账号、核心传输域名及 AS32934 官方 IPv4 网段合计 **58 条**（版本 **2026-12-01-meta-1**）。此前主表里的 Meta 条目已迁移。原来只订阅主表的设备，请先添加并启用 Meta 订阅，再刷新主表。推荐将两份订阅绑定到同一 `IPRoyal-Chain`，Meta 订阅排在其他宽泛社交、CDN 或兜底规则之前。
+Meta AI、Muse、AI 眼镜云端、Facebook、Messenger、Instagram、Threads、WhatsApp、Quest / Oculus / Horizon 与共享账号、核心传输域名及 AS32934 官方 IPv4 网段合计 **60 条**（版本 **2026-12-15-meta-1**）。此前主表里的 Meta 条目已迁移。原来只订阅主表的设备，请先添加并启用 Meta 订阅，再刷新主表。推荐将两份订阅绑定到同一 `IPRoyal-Chain`，Meta 订阅排在其他宽泛社交、CDN 或兜底规则之前。
 
 https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Meta-Suite.list
 

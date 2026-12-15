@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-15 — 同步语音快照并补齐服务端点
+
+- OpenAI 语音目的 IPv4 /32 更新至 859 个，新增 22 个，按官方快照移出 12 个。
+- 主表增加 21 条域名规则，覆盖 Cursor 后续登录、Devin Desktop、Kiro 登录、AI Studio 和 Antigravity、Gemini Live 区域连接及 Workspace 侧栏、NotebookLM Android 音频和 Stitch。主表共 1156 条。
+- Anthropic 可选表加入 Claude 登录浏览器验证使用的 hCaptcha 后缀，共 13 条。
+- Meta 独立表加入 2 条 Muse 文件与内嵌应用候选，共 60 条。来源和用途置信度见 SOURCES.md。
+
 ## 2026-12-08 — 语音与模型目录更新
 
 - OpenAI 官方语音清单同步至 849 个 IPv4 /32，新增 405 个，无移除。

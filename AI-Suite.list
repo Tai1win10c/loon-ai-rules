@@ -1,6 +1,6 @@
 # AI Suite for Loon
 # Published: 2026-10-27
-# Revision: 2026-12-08-voice-1
+# Revision: 2026-12-15-endpoints-1
 # Scope: exclude China-origin AI products, including TRAE and Dify (origin-based).
 # User-supplied baseline, not an exhaustive or fully reverified allowlist.
 # Bind subscription policy to IPRoyal-Chain in Loon.
@@ -121,6 +121,7 @@ DOMAIN,cursor.blob.core.windows.net
 
 # > Cursor shared sign-in
 DOMAIN,accounts.spacex.ai
+DOMAIN,accounts.spacexsi.com
 
 # > DIA
 DOMAIN-SUFFIX,diabrowser.com
@@ -152,9 +153,12 @@ DOMAIN,api.github.com
 
 # > Google AI Studio
 DOMAIN,ai.google.dev
+DOMAIN,ai.studio
 DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,makersuite.google.com
 DOMAIN,waa-pa.clients6.google.com
@@ -162,11 +166,14 @@ DOMAIN,waa-pa.clients6.google.com
 # > Google Antigravity / Gemini Code Assist
 DOMAIN-SUFFIX,antigravity.google
 DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN,antigravity.static.usercontent.goog
 DOMAIN,cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
 # Antigravity optional API, update hosts and shared Clearcut logging.
 DOMAIN,aicode.googleapis.com
+DOMAIN,aicode.clients.google.com
+DOMAIN,aicode.clients6.google.com
 DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
 DOMAIN,play.googleapis.com
@@ -176,6 +183,9 @@ DOMAIN,aiplatform.eu.rep.googleapis.com
 DOMAIN,aiplatform.googleapis.com
 DOMAIN,aiplatform.mtls.googleapis.com
 DOMAIN,aiplatform.us.rep.googleapis.com
+# Regional Vertex AI endpoints used by Gemini Live WebSocket.
+DOMAIN,us-central1-aiplatform.googleapis.com
+DOMAIN,europe-west4-aiplatform.googleapis.com
 DOMAIN,businessaicode.eu.rep.googleapis.com
 DOMAIN,businessaicode.googleapis.com
 DOMAIN,businessaicode.mtls.googleapis.com
@@ -210,6 +220,12 @@ DOMAIN-SUFFIX,notebooklm.google.com
 DOMAIN,notebook.cloud.google.com
 DOMAIN,notebook.cloud.google
 DOMAIN,notebooklm.cloud.google
+DOMAIN,labstailwind.pa.googleapis.com
+
+# > Gemini in Google Workspace side panel
+DOMAIN,appsgenaiserver-pa.clients.google.com
+DOMAIN,appsgenaiserver-pa.clients6.google.com
+DOMAIN,appsgenaiserver-pa.googleapis.com
 
 # > Google Gemini shared dependencies — also affect non-AI traffic
 DOMAIN,accountcapabilities-pa.googleapis.com
@@ -255,6 +271,8 @@ DOMAIN,jules.googleapis.com
 # > Google Labs / Project Genie / Stitch / Firebase Studio
 DOMAIN-SUFFIX,labs.google
 DOMAIN,stitch.withgoogle.com
+DOMAIN,stitch.google.com
+DOMAIN,stitch.googleapis.com
 DOMAIN-SUFFIX,idx.google.com
 DOMAIN,studio.firebase.google.com
 
@@ -286,6 +304,7 @@ DOMAIN-SUFFIX,kiro.dev
 DOMAIN,q.eu-central-1.amazonaws.com
 DOMAIN,q.us-east-1.amazonaws.com
 DOMAIN-SUFFIX,kiro.aws.dev
+DOMAIN,kiro-prod-us-east-1.auth.us-east-1.amazoncognito.com
 
 # > Microsoft Copilot
 DOMAIN-SUFFIX,copilot.cloud.microsoft
@@ -320,6 +339,12 @@ DOMAIN-SUFFIX,codeiumdata.com
 DOMAIN-SUFFIX,exafunction.com
 DOMAIN-SUFFIX,windsurf.com
 
+# > Devin Desktop (formerly Windsurf)
+DOMAIN,app.devin.ai
+DOMAIN,api.devin.ai
+DOMAIN,static.devin.ai
+DOMAIN,docs.devin.ai
+
 # > Zed
 DOMAIN-SUFFIX,zed.dev
 
@@ -337,7 +362,7 @@ IP-CIDR6,2607:6bc0::/48,no-resolve
 
 # > ChatGPT Voice — official destination IPs
 # Source: https://openai.com/chatgpt-voice.json
-# Official snapshot dated 2026-12-08 UTC, retrieved 2026-12-08.
+# Official snapshot dated 2026-12-11 UTC, retrieved 2026-12-15.
 # UDP forwarding support must be verified separately.
 IP-CIDR,102.37.57.54/32,no-resolve
 IP-CIDR,104.211.223.134/32,no-resolve
@@ -383,7 +408,9 @@ IP-CIDR,134.138.48.201/32,no-resolve
 IP-CIDR,134.138.48.219/32,no-resolve
 IP-CIDR,134.138.48.220/32,no-resolve
 IP-CIDR,134.138.48.99/32,no-resolve
+IP-CIDR,134.138.49.153/32,no-resolve
 IP-CIDR,134.138.49.186/32,no-resolve
+IP-CIDR,134.138.49.195/32,no-resolve
 IP-CIDR,134.138.49.230/32,no-resolve
 IP-CIDR,134.138.49.233/32,no-resolve
 IP-CIDR,134.138.50.120/32,no-resolve
@@ -523,9 +550,7 @@ IP-CIDR,191.232.51.120/32,no-resolve
 IP-CIDR,191.233.251.27/32,no-resolve
 IP-CIDR,191.235.237.21/32,no-resolve
 IP-CIDR,191.235.98.189/32,no-resolve
-IP-CIDR,191.237.250.152/32,no-resolve
 IP-CIDR,191.239.243.128/32,no-resolve
-IP-CIDR,191.239.244.121/32,no-resolve
 IP-CIDR,20.100.176.238/32,no-resolve
 IP-CIDR,20.101.89.121/32,no-resolve
 IP-CIDR,20.102.200.13/32,no-resolve
@@ -537,6 +562,7 @@ IP-CIDR,20.106.75.64/32,no-resolve
 IP-CIDR,20.106.91.70/32,no-resolve
 IP-CIDR,20.106.95.162/32,no-resolve
 IP-CIDR,20.107.200.148/32,no-resolve
+IP-CIDR,20.108.12.222/32,no-resolve
 IP-CIDR,20.11.154.42/32,no-resolve
 IP-CIDR,20.11.208.248/32,no-resolve
 IP-CIDR,20.110.168.101/32,no-resolve
@@ -549,6 +575,7 @@ IP-CIDR,20.113.199.85/32,no-resolve
 IP-CIDR,20.113.202.54/32,no-resolve
 IP-CIDR,20.113.204.227/32,no-resolve
 IP-CIDR,20.113.205.18/32,no-resolve
+IP-CIDR,20.113.206.83/32,no-resolve
 IP-CIDR,20.113.206.86/32,no-resolve
 IP-CIDR,20.113.207.178/32,no-resolve
 IP-CIDR,20.113.209.102/32,no-resolve
@@ -625,14 +652,12 @@ IP-CIDR,20.195.188.94/32,no-resolve
 IP-CIDR,20.196.192.29/32,no-resolve
 IP-CIDR,20.196.195.248/32,no-resolve
 IP-CIDR,20.196.210.182/32,no-resolve
-IP-CIDR,20.197.176.39/32,no-resolve
 IP-CIDR,20.197.177.17/32,no-resolve
 IP-CIDR,20.197.179.218/32,no-resolve
 IP-CIDR,20.197.180.156/32,no-resolve
 IP-CIDR,20.197.192.104/32,no-resolve
 IP-CIDR,20.197.198.64/32,no-resolve
 IP-CIDR,20.197.236.1/32,no-resolve
-IP-CIDR,20.197.236.148/32,no-resolve
 IP-CIDR,20.197.26.229/32,no-resolve
 IP-CIDR,20.197.27.170/32,no-resolve
 IP-CIDR,20.197.31.14/32,no-resolve
@@ -662,7 +687,6 @@ IP-CIDR,20.206.109.122/32,no-resolve
 IP-CIDR,20.206.69.234/32,no-resolve
 IP-CIDR,20.206.77.238/32,no-resolve
 IP-CIDR,20.206.90.17/32,no-resolve
-IP-CIDR,20.206.90.96/32,no-resolve
 IP-CIDR,20.207.196.19/32,no-resolve
 IP-CIDR,20.207.197.123/32,no-resolve
 IP-CIDR,20.207.201.240/32,no-resolve
@@ -695,6 +719,7 @@ IP-CIDR,20.214.150.207/32,no-resolve
 IP-CIDR,20.214.186.125/32,no-resolve
 IP-CIDR,20.214.204.77/32,no-resolve
 IP-CIDR,20.214.225.136/32,no-resolve
+IP-CIDR,20.214.59.74/32,no-resolve
 IP-CIDR,20.215.184.221/32,no-resolve
 IP-CIDR,20.215.189.48/32,no-resolve
 IP-CIDR,20.215.211.9/32,no-resolve
@@ -738,8 +763,6 @@ IP-CIDR,20.225.156.200/32,no-resolve
 IP-CIDR,20.225.60.114/32,no-resolve
 IP-CIDR,20.225.60.147/32,no-resolve
 IP-CIDR,20.225.80.254/32,no-resolve
-IP-CIDR,20.226.102.146/32,no-resolve
-IP-CIDR,20.226.104.46/32,no-resolve
 IP-CIDR,20.226.11.145/32,no-resolve
 IP-CIDR,20.226.124.254/32,no-resolve
 IP-CIDR,20.226.126.241/32,no-resolve
@@ -750,18 +773,14 @@ IP-CIDR,20.226.2.110/32,no-resolve
 IP-CIDR,20.226.20.169/32,no-resolve
 IP-CIDR,20.226.20.90/32,no-resolve
 IP-CIDR,20.226.21.227/32,no-resolve
-IP-CIDR,20.226.25.167/32,no-resolve
 IP-CIDR,20.226.3.47/32,no-resolve
 IP-CIDR,20.226.32.129/32,no-resolve
 IP-CIDR,20.226.36.119/32,no-resolve
 IP-CIDR,20.226.36.140/32,no-resolve
 IP-CIDR,20.226.38.105/32,no-resolve
-IP-CIDR,20.226.40.52/32,no-resolve
-IP-CIDR,20.226.41.247/32,no-resolve
 IP-CIDR,20.226.42.137/32,no-resolve
 IP-CIDR,20.226.43.135/32,no-resolve
 IP-CIDR,20.226.46.7/32,no-resolve
-IP-CIDR,20.226.51.38/32,no-resolve
 IP-CIDR,20.226.52.74/32,no-resolve
 IP-CIDR,20.226.58.166/32,no-resolve
 IP-CIDR,20.226.74.46/32,no-resolve
@@ -785,6 +804,7 @@ IP-CIDR,20.236.64.56/32,no-resolve
 IP-CIDR,20.237.159.17/32,no-resolve
 IP-CIDR,20.237.181.163/32,no-resolve
 IP-CIDR,20.237.207.200/32,no-resolve
+IP-CIDR,20.237.223.82/32,no-resolve
 IP-CIDR,20.240.192.70/32,no-resolve
 IP-CIDR,20.240.247.233/32,no-resolve
 IP-CIDR,20.242.106.26/32,no-resolve
@@ -837,6 +857,7 @@ IP-CIDR,20.59.119.195/32,no-resolve
 IP-CIDR,20.61.69.127/32,no-resolve
 IP-CIDR,20.63.211.30/32,no-resolve
 IP-CIDR,20.63.218.125/32,no-resolve
+IP-CIDR,20.63.57.32/32,no-resolve
 IP-CIDR,20.65.237.43/32,no-resolve
 IP-CIDR,20.66.44.126/32,no-resolve
 IP-CIDR,20.67.98.144/32,no-resolve
@@ -861,6 +882,7 @@ IP-CIDR,20.86.156.204/32,no-resolve
 IP-CIDR,20.89.101.223/32,no-resolve
 IP-CIDR,20.89.130.145/32,no-resolve
 IP-CIDR,20.89.216.20/32,no-resolve
+IP-CIDR,20.89.229.203/32,no-resolve
 IP-CIDR,20.89.236.125/32,no-resolve
 IP-CIDR,20.89.241.218/32,no-resolve
 IP-CIDR,20.89.40.149/32,no-resolve
@@ -917,7 +939,6 @@ IP-CIDR,4.197.155.147/32,no-resolve
 IP-CIDR,4.197.172.116/32,no-resolve
 IP-CIDR,4.197.185.255/32,no-resolve
 IP-CIDR,4.198.120.198/32,no-resolve
-IP-CIDR,4.201.104.14/32,no-resolve
 IP-CIDR,4.201.106.68/32,no-resolve
 IP-CIDR,4.201.106.74/32,no-resolve
 IP-CIDR,4.201.155.22/32,no-resolve
@@ -965,11 +986,14 @@ IP-CIDR,51.105.39.183/32,no-resolve
 IP-CIDR,51.107.168.125/32,no-resolve
 IP-CIDR,51.107.175.203/32,no-resolve
 IP-CIDR,51.107.225.131/32,no-resolve
+IP-CIDR,51.107.225.155/32,no-resolve
+IP-CIDR,51.107.227.17/32,no-resolve
 IP-CIDR,51.107.238.19/32,no-resolve
 IP-CIDR,51.107.238.43/32,no-resolve
 IP-CIDR,51.11.190.65/32,no-resolve
 IP-CIDR,51.116.210.160/32,no-resolve
 IP-CIDR,51.116.220.101/32,no-resolve
+IP-CIDR,51.116.24.47/32,no-resolve
 IP-CIDR,51.116.3.148/32,no-resolve
 IP-CIDR,51.116.3.174/32,no-resolve
 IP-CIDR,51.116.3.178/32,no-resolve
@@ -979,6 +1003,7 @@ IP-CIDR,51.116.82.1/32,no-resolve
 IP-CIDR,51.116.84.241/32,no-resolve
 IP-CIDR,51.116.89.102/32,no-resolve
 IP-CIDR,51.116.89.99/32,no-resolve
+IP-CIDR,51.124.193.231/32,no-resolve
 IP-CIDR,51.4.112.173/32,no-resolve
 IP-CIDR,51.57.168.20/32,no-resolve
 IP-CIDR,51.57.68.153/32,no-resolve
@@ -994,12 +1019,14 @@ IP-CIDR,52.143.181.161/32,no-resolve
 IP-CIDR,52.148.5.163/32,no-resolve
 IP-CIDR,52.150.160.195/32,no-resolve
 IP-CIDR,52.150.164.49/32,no-resolve
+IP-CIDR,52.150.192.178/32,no-resolve
 IP-CIDR,52.154.179.138/32,no-resolve
 IP-CIDR,52.157.177.65/32,no-resolve
 IP-CIDR,52.157.77.98/32,no-resolve
 IP-CIDR,52.159.141.180/32,no-resolve
 IP-CIDR,52.161.44.89/32,no-resolve
 IP-CIDR,52.173.106.93/32,no-resolve
+IP-CIDR,52.173.14.148/32,no-resolve
 IP-CIDR,52.173.68.32/32,no-resolve
 IP-CIDR,52.176.127.161/32,no-resolve
 IP-CIDR,52.180.153.90/32,no-resolve
@@ -1022,6 +1049,7 @@ IP-CIDR,52.234.45.139/32,no-resolve
 IP-CIDR,52.236.51.132/32,no-resolve
 IP-CIDR,52.237.113.253/32,no-resolve
 IP-CIDR,52.238.209.196/32,no-resolve
+IP-CIDR,52.241.5.84/32,no-resolve
 IP-CIDR,52.241.6.99/32,no-resolve
 IP-CIDR,52.243.62.231/32,no-resolve
 IP-CIDR,52.243.63.233/32,no-resolve
@@ -1031,6 +1059,7 @@ IP-CIDR,52.253.104.78/32,no-resolve
 IP-CIDR,52.253.109.199/32,no-resolve
 IP-CIDR,52.253.109.90/32,no-resolve
 IP-CIDR,52.253.94.230/32,no-resolve
+IP-CIDR,52.255.236.197/32,no-resolve
 IP-CIDR,57.154.22.182/32,no-resolve
 IP-CIDR,57.154.34.112/32,no-resolve
 IP-CIDR,57.154.34.216/32,no-resolve
@@ -1045,7 +1074,9 @@ IP-CIDR,57.154.67.255/32,no-resolve
 IP-CIDR,57.156.64.73/32,no-resolve
 IP-CIDR,64.236.175.115/32,no-resolve
 IP-CIDR,68.155.152.41/32,no-resolve
+IP-CIDR,68.211.146.249/32,no-resolve
 IP-CIDR,68.221.131.157/32,no-resolve
+IP-CIDR,68.221.142.180/32,no-resolve
 IP-CIDR,68.221.176.216/32,no-resolve
 IP-CIDR,68.221.193.248/32,no-resolve
 IP-CIDR,68.221.200.92/32,no-resolve
@@ -1069,6 +1100,7 @@ IP-CIDR,72.146.45.116/32,no-resolve
 IP-CIDR,72.146.46.71/32,no-resolve
 IP-CIDR,74.152.48.241/32,no-resolve
 IP-CIDR,74.152.49.125/32,no-resolve
+IP-CIDR,74.152.49.195/32,no-resolve
 IP-CIDR,74.152.64.2/32,no-resolve
 IP-CIDR,74.152.64.218/32,no-resolve
 IP-CIDR,74.152.64.238/32,no-resolve
@@ -1092,6 +1124,7 @@ IP-CIDR,74.225.202.57/32,no-resolve
 IP-CIDR,74.225.219.218/32,no-resolve
 IP-CIDR,74.234.73.171/32,no-resolve
 IP-CIDR,74.234.97.129/32,no-resolve
+IP-CIDR,74.235.172.182/32,no-resolve
 IP-CIDR,74.248.120.121/32,no-resolve
 IP-CIDR,74.248.132.250/32,no-resolve
 IP-CIDR,74.248.133.172/32,no-resolve
@@ -1148,6 +1181,7 @@ IP-CIDR,85.211.245.172/32,no-resolve
 IP-CIDR,85.211.245.237/32,no-resolve
 IP-CIDR,85.211.247.42/32,no-resolve
 IP-CIDR,85.211.247.9/32,no-resolve
+IP-CIDR,85.211.248.220/32,no-resolve
 IP-CIDR,9.160.160.178/32,no-resolve
 IP-CIDR,9.160.160.218/32,no-resolve
 IP-CIDR,9.160.161.150/32,no-resolve
@@ -1180,6 +1214,7 @@ IP-CIDR,9.205.250.31/32,no-resolve
 IP-CIDR,9.205.251.250/32,no-resolve
 IP-CIDR,9.205.251.252/32,no-resolve
 IP-CIDR,9.205.27.108/32,no-resolve
+IP-CIDR,9.205.27.214/32,no-resolve
 IP-CIDR,9.205.31.157/32,no-resolve
 IP-CIDR,9.205.31.3/32,no-resolve
 IP-CIDR,9.205.88.233/32,no-resolve
@@ -1212,6 +1247,7 @@ DOMAIN,geminiweb-pa.clients6.google.com
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,content-firebaseappcheck.googleapis.com
 DOMAIN,firebaseappcheck.googleapis.com
 DOMAIN,identitytoolkit.googleapis.com

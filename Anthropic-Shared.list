@@ -1,11 +1,14 @@
 # Anthropic Shared Dependencies for Loon
-# Revision: 2026-11-02-anthropic-shared-1
+# Revision: 2026-12-15-anthropic-shared-1
 # Supplement to AI-Suite.list; bind both subscriptions to the same policy in Loon.
 # Official access requirements do NOT mean identical egress is mandatory.
-# Exact shared hosts also affect unrelated apps; no credentials or user IPs included.
+# Shared domains also affect unrelated apps; no credentials or user IPs included.
 # Sources:
 # https://code.claude.com/docs/en/network-config
 # https://code.claude.com/docs/en/desktop
+
+# > Claude sign-in browser checks (shared CAPTCHA service)
+DOMAIN-SUFFIX,hcaptcha.com
 
 # > Artifacts JavaScript libraries
 DOMAIN,cdnjs.cloudflare.com
