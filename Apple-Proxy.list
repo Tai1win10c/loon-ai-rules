@@ -1,0 +1,70 @@
+# Apple Intelligence & Region-Locked Media Unlock Suite for Loon
+# Published: 2026-12-17
+# Revision: 2026-12-17-apple-proxy-1
+# Suggested subscription policy: US fixed proxy policy
+# IMPORTANT: Place BEFORE Apple-Direct.list so Apple AI, Apple TV+ / Sports (F1 / MLS), Apple News+, and Fitness+ match proxy rules before general Apple DIRECT rules.
+
+# > Apple Intelligence, Siri AI, Private Cloud Compute & Region Detection
+DOMAIN,api-siri-prod.apple.com
+DOMAIN,apple-carry-relay.cloudflare.com
+DOMAIN,apple-relay.akamaized.net
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,apple-relay.mask.apple-dns.net
+DOMAIN,cp4.cloudflare.com
+DOMAIN,gateway.icloud.com
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,guzzoni.apple.com
+DOMAIN,humb.apple.com
+DOMAIN,mask-api.fe.apple-dns.net
+DOMAIN,mask-api.fe2.apple-dns.net
+DOMAIN,mask-api.icloud.com
+DOMAIN,mask-h2.icloud.com
+DOMAIN,mask-t.apple-dns.net
+DOMAIN,mask.apple-dns.net
+DOMAIN,mask.icloud.com
+DOMAIN,metrics.icloud.com
+DOMAIN,probe.icloud.com
+DOMAIN,seed.siri.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN,wps.apple.com
+
+# > Apple TV+, Apple Sports & Live Sports Streaming (Formula 1 / F1 / MLS / MLB)
+DOMAIN-SUFFIX,appletv.com
+DOMAIN-SUFFIX,appletvapp.apple
+DOMAIN-SUFFIX,f1.com
+DOMAIN-SUFFIX,f1tv.com
+DOMAIN-SUFFIX,formula1.com
+DOMAIN-SUFFIX,sports.apple.com
+DOMAIN-SUFFIX,tv.apple.com
+DOMAIN,apple-tv-plus-press.apple.com
+DOMAIN,hls-amt.itunes.apple.com
+DOMAIN,hls-svod.itunes.apple.com
+DOMAIN,hls.itunes.apple.com
+DOMAIN,np-edge.itunes.apple.com
+DOMAIN,play-cdn.itunes.apple.com
+DOMAIN,play-edge-cdn.itunes.apple.com
+DOMAIN,play-edge.itunes.apple.com
+DOMAIN,play.itunes.apple.com
+DOMAIN,tv.applemusic.com
+DOMAIN,umc-tempo-api.apple.com
+DOMAIN,uts-api.itunes.apple.com
+DOMAIN,video-edge.itunes.apple.com
+USER-AGENT,AppleTV*
+USER-AGENT,com.apple.tv*
+
+# > Apple News / Apple News+ & Apple Fitness+
+DOMAIN-SUFFIX,apple.news
+DOMAIN-SUFFIX,applenewsformat.com
+DOMAIN,amp-api.fitness.apple.com
+DOMAIN,apple.comscoreresearch.com
+DOMAIN,news-assets.apple.com
+DOMAIN,news-client-search.apple.com
+DOMAIN,news-client.apple.com
+DOMAIN,news-edge.apple.com
+DOMAIN,news-events.apple.com
+DOMAIN,news-sports-events.apple.com
+DOMAIN,news-todayconfig-edge.apple.com
+USER-AGENT,AppleNews*
+USER-AGENT,com.apple.news*

@@ -27,6 +27,7 @@ Loon 官方订阅规则说明：https://nsloon.app/docs/Rule/sub_rule/
 | [AI-Suite.list](AI-Suite.list) | 可订阅规则，基于用户现用清单 |
 | [Anthropic-Shared.list](Anthropic-Shared.list) | Anthropic 共享依赖补充（可选） |
 | [Meta-Suite.list](Meta-Suite.list) | Meta AI、社交应用与设备的独立订阅 |
+| [Apple-Proxy.list](Apple-Proxy.list) | Apple Intelligence / Siri AI 与锁区内容（Apple TV+、F1/体育直播、Apple News+、Fitness+）独立代理订阅 |
 | [Apple-Direct.list](Apple-Direct.list) | Apple 全量非 AI 原生服务（APNs、iMessage、iCloud、App Store 及官方 IP 段）独立直连订阅 |
 | [XiaoHongShu.list](XiaoHongShu.list) | 小红书 / RedNote 独立直连订阅 |
 | [SOURCES.md](SOURCES.md) | 来源、核验状态和维护判据 |
@@ -108,10 +109,16 @@ https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Meta-Suite.list
 
 启用后，普通 Facebook、Instagram 视频、WhatsApp 媒体和 Quest 下载也可能走该策略。域名规则覆盖已知目标；语音/视频通话、固件和语言包的实际连接与速度需用设备请求记录确认。眼镜通过临时 Wi‑Fi 进行的本地传输仍由手机和眼镜处理。
 
-## Apple 原生服务与 iMessage 直连
+## Apple 双层分流（Proxy + Direct）
 
-在 Loon 的远程规则中单独订阅 [Apple-Direct.list 原始文件](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list)（版本 **2026-12-17-apple-direct-3**，共 **59 条**规范化规则：25 条 Apple 核心/媒体/短链根后缀 + 14 条 Akamai/Akadns/Edgekey 负载均衡与 CNAME + 7 条开发者与 macOS 公证端点 + 13 条官方 IPv4/IPv6 网段），将策略设为 `DIRECT`。
+Apple 服务拆分为上下两层独立订阅，均由本仓库统一维护：
 
+1. **[Apple-Proxy.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Proxy.list)**（版本 **2026-12-17-apple-proxy-1**，共 **59 条**规则，绑定固定美区代理策略，**必须排在 `Apple-Direct.list` 之前**）：覆盖 Apple Intelligence / Siri AI / Private Cloud Compute、Apple TV+ 与体育直播（Formula 1 / F1 / MLS / Apple Sports）、Apple News / News+ 以及 Apple Fitness+ 等中国大陆直连不可用或锁区的服务。
+2. **[Apple-Direct.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list)**（版本 **2026-12-17-apple-direct-3**，共 **59 条**规范化规则，绑定 `DIRECT`，紧排在 `Apple-Proxy.list` 之后）：全面覆盖其余全部 Apple 原生服务（APNs 推送、iMessage / FaceTime、Apple ID、iCloud、App Store、系统更新、静态 CDN、开发者公证及 `17.0.0.0/8` 等双栈官方 IP 段），并刻意剔除商标抢注域名、地区锁定的 `apple.news` 与第三方统计域名。
+
+```text
+https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Proxy.list
 https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list
+```
 
-全面覆盖除 Apple Intelligence / Siri AI 外的全部 Apple 原生服务（APNs 推送、iMessage / FaceTime、Apple ID、iCloud、App Store、系统更新、静态 CDN、开发者公证及 `17.0.0.0/8` 等双栈官方 IP 段），并刻意剔除商标抢注域名、地区锁定的 `apple.news` 与第三方统计域名。**排序要求**：务必将此订阅排在 `AI-Suite.list` 及 Apple Intelligence / Siri 代理规则集之后，确保 `mask*.icloud.com`、`gateway.icloud.com`、`guzzoni.apple.com` 等 AI 与中继主机优先命中代理策略；如同时启用 WeatherKit / Maps（iRingo）或 TestFlight 插件，请在 Loon 中为对应插件开启 `pin=true` 以保持特定主机优先匹配。
+如同时启用 WeatherKit / Maps（iRingo）或 TestFlight 插件，请在 Loon 中为对应插件开启 `pin=true` 以保持特定主机优先匹配。
