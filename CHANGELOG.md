@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2026-12-17 — 新增 Apple 原生服务与 iMessage / APNs 直连独立订阅
+
+- 新增独立订阅 `Apple-Direct.list`（版本 `2026-12-17-apple-direct-1`，共 35 条有效规则，0 重复、0 冗余），建议绑定 `DIRECT` 并排在 `AI-Suite.list` 及 Apple Intelligence / Siri 规则集之后。
+- 覆盖 APNs 推送（`push.apple.com`）、iMessage / FaceTime 激活与身份服务（`ess.apple.com`、`ids.apple.com`、`init-p01md.apple.com`）、Apple ID 与设备激活认证、iCloud / CloudKit / MMCS 附件域名、系统更新与 App Store 静态 CDN 及系统连通性/授时主机；刻意不纳入宽泛 `apple.com` 后缀，避免干扰 Apple AI、地图/天气插件与 TestFlight 分流。
+
 ## 2026-12-15 — 同步语音快照并补齐服务端点
 
 - OpenAI 语音目的 IPv4 /32 更新至 859 个，新增 22 个，按官方快照移出 12 个。

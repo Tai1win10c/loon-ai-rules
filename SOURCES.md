@@ -207,3 +207,9 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - [v2fly PR #4444](https://github.com/v2fly/domain-list-community/pull/4444)（2026-12-12 合并）增加 Antigravity 静态主机及 Android Studio Gemini、AI Studio 域名别名。antigravity.static.usercontent.goog 另有 [Google 开发者论坛](https://discuss.ai.google.dev/t/bug-mobile-web-scrollbar-jumps-on-closing-review-drawer-scrolls-to-top-and-when-upward-scrolling-triggers-older-message-loads/211730)资源加载证据（9/10）。aicode.clients6.google.com 有 PR 作者的访问观察（8/10）；aicode.clients.google.com 及三个 AI Studio 的 clients.google.com 别名有 PR 文件记录（用途 7/10）。各主机采用精确匹配。
 - 12 月 15 日确认 [ai.studio](https://ai.studio/) 跳转至 AI Studio 官网（9/10）；纳入裸域，保留对其用户部署子域的独立分流。
 - 主表 1156 条、Anthropic 可选表 13 条、Meta 独立表 60 条。复核 www.bing.com 精确规则仍缺席。
+
+## 2026-12-17 — Apple 原生服务与 iMessage / APNs 直连独立订阅
+
+- 依据 [Apple 官方企业网络产品主机文档](https://support.apple.com/en-us/101555) 及 macOS / iOS 系统进程（`apsd`、`identityservicesd`、`imagent`）实测连接端点，整理独立直连清单 `Apple-Direct.list`（35 条有效规则，0 重复）。
+- 范围覆盖 APNs 推送（`push.apple.com`）、iMessage / FaceTime 注册与目录（`ess.apple.com`、`ids.apple.com`、`init-p01md.apple.com`）、Apple ID 认证与设备激活（`albert.apple.com`、`appleid.apple.com`、`gsa.apple.com`、`gsas.apple.com`、`idmsa.apple.com`、`nsa.apple.com`）、iCloud / CloudKit / MMCS 附件与邮件后缀、系统更新与静态资源 CDN（`aaplimg.com`、`cdn-apple.com`、`mzstatic.com`、`swcdn.apple.com`、`mesu.apple.com` 等）及系统授时/连通性检测。
+- 不纳入整域 `DOMAIN-SUFFIX,apple.com`，避免与 Apple Intelligence / Siri 代理规则、WeatherKit / Maps 插件及 TestFlight 分流冲突；需在 Loon 中置于 `AI-Suite.list` 与 Siri 规则集之后并绑定 `DIRECT`。
