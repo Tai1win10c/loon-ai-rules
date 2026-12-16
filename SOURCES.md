@@ -208,8 +208,7 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - 12 月 15 日确认 [ai.studio](https://ai.studio/) 跳转至 AI Studio 官网（9/10）；纳入裸域，保留对其用户部署子域的独立分流。
 - 主表 1156 条、Anthropic 可选表 13 条、Meta 独立表 60 条。复核 www.bing.com 精确规则仍缺席。
 
-## 2026-12-17 — Apple 原生服务与 iMessage / APNs 直连独立订阅
+## 2026-12-17 — Apple 全量非 AI 服务直连独立订阅
 
-- 依据 [Apple 官方企业网络产品主机文档](https://support.apple.com/en-us/101555) 及 macOS / iOS 系统进程（`apsd`、`identityservicesd`、`imagent`）实测连接端点，整理独立直连清单 `Apple-Direct.list`（35 条有效规则，0 重复）。
-- 范围覆盖 APNs 推送（`push.apple.com`）、iMessage / FaceTime 注册与目录（`ess.apple.com`、`ids.apple.com`、`init-p01md.apple.com`）、Apple ID 认证与设备激活（`albert.apple.com`、`appleid.apple.com`、`gsa.apple.com`、`gsas.apple.com`、`idmsa.apple.com`、`nsa.apple.com`）、iCloud / CloudKit / MMCS 附件与邮件后缀、系统更新与静态资源 CDN（`aaplimg.com`、`cdn-apple.com`、`mzstatic.com`、`swcdn.apple.com`、`mesu.apple.com` 等）及系统授时/连通性检测。
-- 不纳入整域 `DOMAIN-SUFFIX,apple.com`，避免与 Apple Intelligence / Siri 代理规则、WeatherKit / Maps 插件及 TestFlight 分流冲突；需在 Loon 中置于 `AI-Suite.list` 与 Siri 规则集之后并绑定 `DIRECT`。
+- 依据 [Apple 官方企业网络产品主机文档](https://support.apple.com/en-us/101555) 及 Apple 官方 AS714 / AS6185 路由宣告，将 `Apple-Direct.list` 规范化升级至 `2026-12-17-apple-direct-2`（共 25 条有效规则：17 条根域名后缀 + 8 条 IPv4 `no-resolve` 网段，0 重复、0 子域冗余）。
+- 覆盖 APNs 推送、iMessage / FaceTime、Apple ID、iCloud / CloudKit、App Store、系统更新及官网/开发者全部非 AI Apple 服务；在 Loon 中排在 `AI-Suite.list` 与 Siri 代理规则集之后并绑定 `DIRECT`，必要时对 WeatherKit / Maps / TestFlight 插件启用 `pin=true`。
