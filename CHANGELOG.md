@@ -1,9 +1,9 @@
 # 变更记录
 
-## 2026-12-17 — 新增 Apple 原生服务与 iMessage / APNs 直连独立订阅
+## 2026-12-17 — 新增并完善 Apple 全量非 AI 服务直连独立订阅
 
-- 新增独立订阅 `Apple-Direct.list`（版本 `2026-12-17-apple-direct-1`，共 35 条有效规则，0 重复、0 冗余），建议绑定 `DIRECT` 并排在 `AI-Suite.list` 及 Apple Intelligence / Siri 规则集之后。
-- 覆盖 APNs 推送（`push.apple.com`）、iMessage / FaceTime 激活与身份服务（`ess.apple.com`、`ids.apple.com`、`init-p01md.apple.com`）、Apple ID 与设备激活认证、iCloud / CloudKit / MMCS 附件域名、系统更新与 App Store 静态 CDN 及系统连通性/授时主机；刻意不纳入宽泛 `apple.com` 后缀，避免干扰 Apple AI、地图/天气插件与 TestFlight 分流。
+- 新增独立订阅 `Apple-Direct.list` 并升级至 `2026-12-17-apple-direct-2`（共 25 条规范化规则，0 重复、0 冗余）：包含 17 条 Apple 根域名后缀（`apple.com`、`apple`、`apple.cn`、`apple.com.cn`、`icloud.com`、`icloud.com.cn`、`icloud-content.com`、`apple-cloudkit.com`、`apple-dns.net`、`apple-mapkit.com`、`aaplimg.com`、`appstore.com`、`cdn-apple.com`、`itunes.com`、`mac.com`、`me.com`、`mzstatic.com`）与 8 条官方 AS714/AS6185 IPv4 `no-resolve` 网段（含 `17.0.0.0/8`）。
+- 建议绑定 `DIRECT` 并置于 `AI-Suite.list` 及 Apple Intelligence / Siri 代理规则集之后，实现「仅 Siri / Apple Intelligence 走代理，其余全部 Apple 服务直连」；如同时使用 WeatherKit / Maps / TestFlight 插件，可通过 `pin=true` 保持插件特定规则优先级。
 
 ## 2026-12-15 — 同步语音快照并补齐服务端点
 
