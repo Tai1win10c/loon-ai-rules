@@ -210,5 +210,6 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 
 ## 2026-12-17 — Apple 全量非 AI 服务直连独立订阅
 
-- 依据 [Apple 官方企业网络产品主机文档](https://support.apple.com/en-us/101555) 及 Apple 官方 AS714 / AS6185 路由宣告，将 `Apple-Direct.list` 规范化升级至 `2026-12-17-apple-direct-2`（共 25 条有效规则：17 条根域名后缀 + 8 条 IPv4 `no-resolve` 网段，0 重复、0 子域冗余）。
-- 覆盖 APNs 推送、iMessage / FaceTime、Apple ID、iCloud / CloudKit、App Store、系统更新及官网/开发者全部非 AI Apple 服务；在 Loon 中排在 `AI-Suite.list` 与 Siri 代理规则集之后并绑定 `DIRECT`，必要时对 WeatherKit / Maps / TestFlight 插件启用 `pin=true`。
+- 依据 [Apple 官方企业网络产品主机文档](https://support.apple.com/en-us/101555)、Apple 官方 AS714 / AS6185 双栈路由宣告，并对照社区拆分的多份 Apple 规则集（AppleAccount / AppleID / AppleDev / Apple / AppleMedia / AppleMail / AppleFirmware / AppStore）逐条去重筛选，发布 `Apple-Direct.list` 版本 `2026-12-17-apple-direct-3`（共 59 条有效规则，0 重复、0 冗余）。
+- 吸纳真实在用的短链/媒体/开发者域名（`apple.co`、`appsto.re`、`applemusic.com`、`shazam.com`、`beatsbydre.com`、`swift.org`、`webkit.org` 及 macOS Notary S3 上传端点）、Akamai/Akadns/Edgekey 负载均衡 CNAME（如 `push-apple.com.akadns.net`、`apple.com.akadns.net`、`icloud.com.akadns.net` 等）以及 `144.178.36.0/22`、`144.178.48.0/20` 与 3 条官方 IPv6 `/32` 网段；剔除 WHOIS 商标抢注垃圾域名、非 Apple 公司的 `AppleDaily`、地区受限的 `apple.news` 与第三方统计主机。
+- 在 Loon 中排在 `AI-Suite.list` 与 Siri 代理规则集之后并绑定 `DIRECT`，必要时对 WeatherKit / Maps / TestFlight 插件启用 `pin=true`。

@@ -110,8 +110,8 @@ https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Meta-Suite.list
 
 ## Apple 原生服务与 iMessage 直连
 
-在 Loon 的远程规则中单独订阅 [Apple-Direct.list 原始文件](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list)（版本 **2026-12-17-apple-direct-2**，共 **25 条**规范化规则：17 条 Apple 根域名后缀 + 8 条官方 AS714/AS6185 IPv4 网段），将策略设为 `DIRECT`。
+在 Loon 的远程规则中单独订阅 [Apple-Direct.list 原始文件](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list)（版本 **2026-12-17-apple-direct-3**，共 **59 条**规范化规则：25 条 Apple 核心/媒体/短链根后缀 + 14 条 Akamai/Akadns/Edgekey 负载均衡与 CNAME + 7 条开发者与 macOS 公证端点 + 13 条官方 IPv4/IPv6 网段），将策略设为 `DIRECT`。
 
 https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list
 
-全面覆盖除 Apple Intelligence / Siri AI 外的全部 Apple 原生服务（APNs 推送、iMessage / FaceTime、Apple ID、iCloud、App Store、系统更新、静态 CDN 及 `17.0.0.0/8` 等直连 IP 段）。**排序要求**：务必将此订阅排在 `AI-Suite.list` 及 Apple Intelligence / Siri 代理规则集之后，确保 `mask*.icloud.com`、`gateway.icloud.com`、`guzzoni.apple.com` 等 AI 与中继主机优先命中代理策略；如同时启用 WeatherKit / Maps（iRingo）或 TestFlight 插件，请在 Loon 中为对应插件开启 `pin=true` 以保持特定主机优先匹配。
+全面覆盖除 Apple Intelligence / Siri AI 外的全部 Apple 原生服务（APNs 推送、iMessage / FaceTime、Apple ID、iCloud、App Store、系统更新、静态 CDN、开发者公证及 `17.0.0.0/8` 等双栈官方 IP 段），并刻意剔除商标抢注域名、地区锁定的 `apple.news` 与第三方统计域名。**排序要求**：务必将此订阅排在 `AI-Suite.list` 及 Apple Intelligence / Siri 代理规则集之后，确保 `mask*.icloud.com`、`gateway.icloud.com`、`guzzoni.apple.com` 等 AI 与中继主机优先命中代理策略；如同时启用 WeatherKit / Maps（iRingo）或 TestFlight 插件，请在 Loon 中为对应插件开启 `pin=true` 以保持特定主机优先匹配。
