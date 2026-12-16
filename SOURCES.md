@@ -208,8 +208,8 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - 12 月 15 日确认 [ai.studio](https://ai.studio/) 跳转至 AI Studio 官网（9/10）；纳入裸域，保留对其用户部署子域的独立分流。
 - 主表 1156 条、Anthropic 可选表 13 条、Meta 独立表 60 条。复核 www.bing.com 精确规则仍缺席。
 
-## 2026-12-17 — Apple 全量非 AI 服务直连独立订阅
+## 2026-12-17 — Apple 双层独立订阅（Apple-Proxy + Apple-Direct）
 
-- 依据 [Apple 官方企业网络产品主机文档](https://support.apple.com/en-us/101555)、Apple 官方 AS714 / AS6185 双栈路由宣告，并对照社区拆分的多份 Apple 规则集（AppleAccount / AppleID / AppleDev / Apple / AppleMedia / AppleMail / AppleFirmware / AppStore）逐条去重筛选，发布 `Apple-Direct.list` 版本 `2026-12-17-apple-direct-3`（共 59 条有效规则，0 重复、0 冗余）。
-- 吸纳真实在用的短链/媒体/开发者域名（`apple.co`、`appsto.re`、`applemusic.com`、`shazam.com`、`beatsbydre.com`、`swift.org`、`webkit.org` 及 macOS Notary S3 上传端点）、Akamai/Akadns/Edgekey 负载均衡 CNAME（如 `push-apple.com.akadns.net`、`apple.com.akadns.net`、`icloud.com.akadns.net` 等）以及 `144.178.36.0/22`、`144.178.48.0/20` 与 3 条官方 IPv6 `/32` 网段；剔除 WHOIS 商标抢注垃圾域名、非 Apple 公司的 `AppleDaily`、地区受限的 `apple.news` 与第三方统计主机。
-- 在 Loon 中排在 `AI-Suite.list` 与 Siri 代理规则集之后并绑定 `DIRECT`，必要时对 WeatherKit / Maps / TestFlight 插件启用 `pin=true`。
+- **`Apple-Proxy.list`（`2026-12-17-apple-proxy-1`，59 条）**：综合 `AI-Suite.list` / `v2fly`（`apple-intelligence`、`apple-tvplus`、`formula1`）及 `NSRingo`（`TVKit v4.0.0`、`News v3.2.1`）实测主机清单，涵盖 Siri / Apple Intelligence / PCC、Apple TV+ 与体育直播（含 F1 / `umc-tempo-api.apple.com` / `linear.tv.apple.com` / `sports.apple.com` / `f1tv.com`）、Apple News / News+（含 `news-edge`、`news-sports-events`、`news-assets` 等）与 Apple Fitness+（`amp-api.fitness.apple.com`），并经 DNS 实测剔除无解析无效主机。
+- **`Apple-Direct.list`（`2026-12-17-apple-direct-3`，59 条）**：依据 [Apple 官方企业网络产品主机文档](https://support.apple.com/en-us/101555)、Apple 官方 AS714 / AS6185 双栈路由宣告，并对照社区拆分的多份 Apple 规则集（AppleAccount / AppleID / AppleDev / Apple / AppleMedia / AppleMail / AppleFirmware / AppStore）逐条去重筛选；吸纳真实在用的短链/媒体/开发者域名、Akamai/Akadns/Edgekey 负载均衡 CNAME 以及官方 IPv4/IPv6 网段，剔除 WHOIS 商标抢注垃圾域名、非 Apple 公司的 `AppleDaily`、地区受限的 `apple.news` 与第三方统计主机。
+- 在 Loon 中按顺序将 `Apple-Proxy.list`（美区代理）置于 `Apple-Direct.list`（`DIRECT`）之前，必要时对 WeatherKit / Maps / TestFlight 插件启用 `pin=true`。

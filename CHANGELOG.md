@@ -1,9 +1,10 @@
 # 变更记录
 
-## 2026-12-17 — 新增并完善 Apple 全量非 AI 服务直连独立订阅
+## 2026-12-17 — 新增 Apple 双层独立订阅（Apple-Proxy + Apple-Direct）
 
-- 新增独立订阅 `Apple-Direct.list` 并整理至 `2026-12-17-apple-direct-3`（共 59 条规范化规则，0 重复、0 冗余）：包含 25 条 Apple 核心/媒体/短链根后缀、14 条 Akamai/Akadns/Edgekey 负载均衡与 CNAME 路由（覆盖 APNs 推送、OCSP、系统更新与商店 CDN）、7 条开发者框架与 macOS 公证端点、以及 13 条官方 AS714/AS6185 IPv4/IPv6 `no-resolve` 网段。
-- 参考社区拆分的多份 Apple 规则集筛选合并有效基础设施条目，刻意剔除商标抢注死域、受限的 `apple.news` 与第三方统计域名；建议绑定 `DIRECT` 并置于 `AI-Suite.list` 及 Apple Intelligence / Siri 代理规则集之后，如同时使用 WeatherKit / Maps / TestFlight 插件可通过 `pin=true` 保持插件特定规则优先级。
+- 新增独立代理订阅 `Apple-Proxy.list`（版本 `2026-12-17-apple-proxy-1`，共 59 条规则，0 重复）：整合 Apple Intelligence / Siri AI / Private Cloud Compute（24 条）、Apple TV+ 与体育直播 / Formula 1 / F1 / Apple Sports（22 条，含 `tv.apple.com`、`umc-tempo-api.apple.com`、`uts-api.itunes.apple.com`、`play-edge/hls*.itunes.apple.com` 及 `f1.com`/`f1tv.com`/`formula1.com`）、Apple News / News+ 与 Apple Fitness+（13 条）。
+- 新增独立直连订阅 `Apple-Direct.list` 并整理至 `2026-12-17-apple-direct-3`（共 59 条规范化规则，0 重复、0 冗余）：包含 25 条 Apple 核心/媒体/短链根后缀、14 条 Akamai/Akadns/Edgekey 负载均衡与 CNAME 路由（覆盖 APNs 推送、OCSP、系统更新与商店 CDN）、7 条开发者框架与 macOS 公证端点、以及 13 条官方 AS714/AS6185 IPv4/IPv6 `no-resolve` 网段。
+- 两份订阅配合使用：`Apple-Proxy.list` 绑定固定美区代理并置于 `Apple-Direct.list`（`DIRECT`）之前，实现「AI 与锁区内容走代理，其余全部 Apple 原生服务直连」；如同时使用 WeatherKit / Maps / TestFlight 插件可通过 `pin=true` 保持插件特定规则优先级。
 
 ## 2026-12-15 — 同步语音快照并补齐服务端点
 
