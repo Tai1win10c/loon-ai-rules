@@ -2,8 +2,8 @@
 
 ## 2026-12-17 — 新增并完善 Apple 全量非 AI 服务直连独立订阅
 
-- 新增独立订阅 `Apple-Direct.list` 并升级至 `2026-12-17-apple-direct-2`（共 25 条规范化规则，0 重复、0 冗余）：包含 17 条 Apple 根域名后缀（`apple.com`、`apple`、`apple.cn`、`apple.com.cn`、`icloud.com`、`icloud.com.cn`、`icloud-content.com`、`apple-cloudkit.com`、`apple-dns.net`、`apple-mapkit.com`、`aaplimg.com`、`appstore.com`、`cdn-apple.com`、`itunes.com`、`mac.com`、`me.com`、`mzstatic.com`）与 8 条官方 AS714/AS6185 IPv4 `no-resolve` 网段（含 `17.0.0.0/8`）。
-- 建议绑定 `DIRECT` 并置于 `AI-Suite.list` 及 Apple Intelligence / Siri 代理规则集之后，实现「仅 Siri / Apple Intelligence 走代理，其余全部 Apple 服务直连」；如同时使用 WeatherKit / Maps / TestFlight 插件，可通过 `pin=true` 保持插件特定规则优先级。
+- 新增独立订阅 `Apple-Direct.list` 并整理至 `2026-12-17-apple-direct-3`（共 59 条规范化规则，0 重复、0 冗余）：包含 25 条 Apple 核心/媒体/短链根后缀、14 条 Akamai/Akadns/Edgekey 负载均衡与 CNAME 路由（覆盖 APNs 推送、OCSP、系统更新与商店 CDN）、7 条开发者框架与 macOS 公证端点、以及 13 条官方 AS714/AS6185 IPv4/IPv6 `no-resolve` 网段。
+- 参考社区拆分的多份 Apple 规则集筛选合并有效基础设施条目，刻意剔除商标抢注死域、受限的 `apple.news` 与第三方统计域名；建议绑定 `DIRECT` 并置于 `AI-Suite.list` 及 Apple Intelligence / Siri 代理规则集之后，如同时使用 WeatherKit / Maps / TestFlight 插件可通过 `pin=true` 保持插件特定规则优先级。
 
 ## 2026-12-15 — 同步语音快照并补齐服务端点
 
