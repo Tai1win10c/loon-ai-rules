@@ -1,0 +1,51 @@
+# Apple Core & iMessage Direct Suite for Loon
+# Published: 2026-12-17
+# Revision: 2026-12-17-apple-direct-1
+# Suggested subscription policy: DIRECT
+# Place AFTER AI-Suite.list and Apple Intelligence / Siri rulesets so Apple AI and Private Relay hosts match proxy rules first.
+# Scope: APNs push (TCP 5223/443), iMessage / FaceTime registration & IDS, Apple ID auth, iCloud / CloudKit / MMCS attachments, Software Update / App Store static CDNs, and system connectivity/time. Intentionally excludes blanket apple.com to preserve iRingo (WeatherKit / Maps) and TestFlight routing.
+
+# > APNs Push & iMessage / FaceTime Registration (apsd / identityservicesd / imagent)
+DOMAIN-SUFFIX,ess.apple.com
+DOMAIN-SUFFIX,ids.apple.com
+DOMAIN-SUFFIX,push.apple.com
+DOMAIN,init-p01md.apple.com
+
+# > Apple ID, Device Activation & Security Auth
+DOMAIN,albert.apple.com
+DOMAIN,appleid.apple.com
+DOMAIN,gsa.apple.com
+DOMAIN,gsas.apple.com
+DOMAIN-SUFFIX,idmsa.apple.com
+DOMAIN,nsa.apple.com
+
+# > iCloud, CloudKit, Mail & iMessage Attachment MMCS
+DOMAIN-SUFFIX,apple-cloudkit.com
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,mac.com
+DOMAIN-SUFFIX,me.com
+
+# > App Store, macOS / iOS OTA Updates & Static Media CDNs
+DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,linear.tv.apple.com
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,swcdn.apple.com
+DOMAIN,appldnld.apple.com
+DOMAIN,mesu.apple.com
+DOMAIN,osxapps.itunes.apple.com
+DOMAIN,swdist.apple.com
+DOMAIN,swdownload.apple.com
+DOMAIN,swpost.apple.com
+DOMAIN,swscan.apple.com
+
+# > System Connectivity, Time & Configuration
+DOMAIN,captive.apple.com
+DOMAIN,configuration.apple.com
+DOMAIN,pancake.apple.com
+DOMAIN,time.apple.com
+DOMAIN,time-ios.apple.com
+DOMAIN,time-macos.apple.com
+DOMAIN,xp.apple.com

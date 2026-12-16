@@ -27,6 +27,7 @@ Loon 官方订阅规则说明：https://nsloon.app/docs/Rule/sub_rule/
 | [AI-Suite.list](AI-Suite.list) | 可订阅规则，基于用户现用清单 |
 | [Anthropic-Shared.list](Anthropic-Shared.list) | Anthropic 共享依赖补充（可选） |
 | [Meta-Suite.list](Meta-Suite.list) | Meta AI、社交应用与设备的独立订阅 |
+| [Apple-Direct.list](Apple-Direct.list) | Apple 原生推送（APNs）、iMessage、iCloud 与更新 CDN 独立直连订阅 |
 | [XiaoHongShu.list](XiaoHongShu.list) | 小红书 / RedNote 独立直连订阅 |
 | [SOURCES.md](SOURCES.md) | 来源、核验状态和维护判据 |
 | [CHANGELOG.md](CHANGELOG.md) | 每次变更原因与验证情况 |
@@ -106,3 +107,11 @@ Meta AI、Muse、AI 眼镜云端、Facebook、Messenger、Instagram、Threads、
 https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Meta-Suite.list
 
 启用后，普通 Facebook、Instagram 视频、WhatsApp 媒体和 Quest 下载也可能走该策略。域名规则覆盖已知目标；语音/视频通话、固件和语言包的实际连接与速度需用设备请求记录确认。眼镜通过临时 Wi‑Fi 进行的本地传输仍由手机和眼镜处理。
+
+## Apple 原生服务与 iMessage 直连
+
+在 Loon 的远程规则中单独订阅 [Apple-Direct.list 原始文件](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list)（版本 **2026-12-17-apple-direct-1**，共 **35 条**有效规则），将策略设为 `DIRECT`。
+
+https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list
+
+覆盖 APNs 推送（TCP 5223/443）、iMessage / FaceTime 激活与身份目录（`ess.apple.com`、`ids.apple.com`）、Apple ID 登录认证、iCloud / CloudKit / 附件传输（MMCS）、App Store 与系统更新静态 CDN 及系统时间/连通性检测。刻意不包含宽泛的 `apple.com` 后缀，以免抢先匹配 Apple Intelligence、WeatherKit / Maps 插件或 TestFlight 规则。**排序要求**：务必将此订阅排在 `AI-Suite.list` 及 Apple Intelligence / Siri 代理规则集之后，确保 `mask*.icloud.com`、`gateway.icloud.com`、`guzzoni.apple.com` 等 AI 与中继主机优先命中代理策略。
