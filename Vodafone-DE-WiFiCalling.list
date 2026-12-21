@@ -1,0 +1,22 @@
+# Vodafone Germany (MCC 262 / MNC 02) Roaming WiFi Calling Suite for Loon
+# Published: 2026-12-21
+# Revision: 2026-12-21-vodafone-de-vowifi-1
+# Suggested subscription policy: 德国自动策略
+# IMPORTANT:
+# 1. Place BEFORE UK-WiFiCalling.list (or any broad 3gppnetwork.org rule) so MCC 262 matches Germany first.
+# 2. Pair with Vodafone-DE-WiFiCalling.lpx to inject real-ip, include-tun, and German unfiltered DoH (doh.ffmuc.net).
+
+# > German Unfiltered DoH Resolver (Freifunk Muenchen, AS65093) for Authoritative Geo-DNS
+DOMAIN,doh.ffmuc.net
+
+# > 3GPP Germany (MCC 262) ePDG / IMS / BSF / XCAP Signaling
+DOMAIN-SUFFIX,mcc262.3gppnetwork.org
+DOMAIN-SUFFIX,mcc262.pub.3gppnetwork.org
+
+# > Vodafone Germany ePDG CNAME Gateways & iOS Carrier Entitlement Endpoints
+DOMAIN-SUFFIX,vodafone-ip.de
+DOMAIN-SUFFIX,vodafone.de
+
+# > Vodafone Germany AS3209 Mobile Core / ePDG (UDP 500/4500 IKEv2 & NAT-T) & Authoritative DNS Netblocks
+IP-CIDR,139.7.0.0/16,no-resolve
+IP-CIDR,145.253.0.0/16,no-resolve

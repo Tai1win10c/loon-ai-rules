@@ -1,0 +1,16 @@
+#!name = 德国沃达丰漫游 WiFi Calling 底层增强
+#!desc = 配合 Vodafone-DE-WiFiCalling.list 远程规则使用：注入 real-ip 防止 Fake-IP 导致机场远端 DNS 空应答、注入 include-tun 强制接管沃达丰 ePDG 网段，并定向德国慕尼黑纯净 DoH (doh.ffmuc.net)。
+#!author = Tai1win10c
+#!tag = VoWiFi, Vodafone DE
+#!system = iOS, tvOS, macOS
+#!icon = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/01Country/Germany(2).png
+
+[General]
+real-ip = *.3gppnetwork.org, *.pub.3gppnetwork.org, *.vodafone-ip.de, *.vodafone.de
+include-tun = 139.7.0.0/16, 145.253.0.0/16
+
+[Host]
+*.mcc262.pub.3gppnetwork.org = server:https://doh.ffmuc.net/dns-query
+*.mcc262.3gppnetwork.org = server:https://doh.ffmuc.net/dns-query
+*.vodafone-ip.de = server:https://doh.ffmuc.net/dns-query
+*.vodafone.de = server:https://doh.ffmuc.net/dns-query

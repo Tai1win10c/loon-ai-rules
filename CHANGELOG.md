@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2026-12-21 — 新增德国沃达丰与英国漫游 WiFi Calling 远程规则集及底层增强插件
+
+- 新增 `Vodafone-DE-WiFiCalling.list`（版本 `2026-12-21-vodafone-de-vowifi-1`，共 7 条规范化规则，0 重复、0 冗余）：覆盖 `doh.ffmuc.net`、`mcc262.3gppnetwork.org`、`mcc262.pub.3gppnetwork.org`、`vodafone-ip.de`、`vodafone.de` 以及 AS3209 网段 `139.7.0.0/16` 与 `145.253.0.0/16`，直接绑定既有 `德国自动策略`。
+- 新增 `UK-WiFiCalling.list`（版本 `2026-12-21-uk-vowifi-1`，共 3 条规范化规则）：将本地英国 O2 / giffgaff 规则（`31.94.0.0/16`、`87.194.0.0/16`、`3gppnetwork.org`）迁出至远程订阅并排在 `Vodafone-DE-WiFiCalling.list` 之后，避免本地规则优先级遮蔽远程订阅。
+- 新增 `Vodafone-DE-WiFiCalling.lpx` 底层增强插件：通过 `[General]` 注入 `real-ip` 与 `include-tun` 解决 Fake-IP 导致远端代理 DNS 空应答及 TUN 路由接管问题，并通过 `[Host]` 将德国沃达丰域名定向至德国慕尼黑无过滤 DoH（`https://doh.ffmuc.net/dns-query`）。
+
 ## 2026-12-17 — 新增 Apple 双层独立订阅（Apple-Proxy + Apple-Direct）
 
 - 新增独立代理订阅 `Apple-Proxy.list`（版本 `2026-12-17-apple-proxy-1`，共 59 条规则，0 重复）：整合 Apple Intelligence / Siri AI / Private Cloud Compute（24 条）、Apple TV+ 与体育直播 / Formula 1 / F1 / Apple Sports（22 条，含 `tv.apple.com`、`umc-tempo-api.apple.com`、`uts-api.itunes.apple.com`、`play-edge/hls*.itunes.apple.com` 及 `f1.com`/`f1tv.com`/`formula1.com`）、Apple News / News+ 与 Apple Fitness+（13 条）。

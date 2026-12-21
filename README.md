@@ -30,6 +30,9 @@ Loon 官方订阅规则说明：https://nsloon.app/docs/Rule/sub_rule/
 | [Apple-Proxy.list](Apple-Proxy.list) | Apple Intelligence / Siri AI 与锁区内容（Apple TV+、F1/体育直播、Apple News+、Fitness+）独立代理订阅 |
 | [Apple-Direct.list](Apple-Direct.list) | Apple 全量非 AI 原生服务（APNs、iMessage、iCloud、App Store 及官方 IP 段）独立直连订阅 |
 | [XiaoHongShu.list](XiaoHongShu.list) | 小红书 / RedNote 独立直连订阅 |
+| [Vodafone-DE-WiFiCalling.list](Vodafone-DE-WiFiCalling.list) | 德国沃达丰（MCC 262 / MNC 02）漫游 WiFi Calling 远程规则集 |
+| [UK-WiFiCalling.list](UK-WiFiCalling.list) | 英国 O2 / giffgaff（MCC 234）漫游 WiFi Calling 远程规则集 |
+| [Vodafone-DE-WiFiCalling.lpx](Vodafone-DE-WiFiCalling.lpx) | 德国沃达丰漫游 WiFi Calling 底层增强插件（`real-ip`、`include-tun` 与德国定向 DoH） |
 | [SOURCES.md](SOURCES.md) | 来源、核验状态和维护判据 |
 | [CHANGELOG.md](CHANGELOG.md) | 每次变更原因与验证情况 |
 
@@ -122,3 +125,17 @@ https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.lis
 ```
 
 如同时启用 WeatherKit / Maps（iRingo）或 TestFlight 插件，请在 Loon 中为对应插件开启 `pin=true` 以保持特定主机优先匹配。
+
+## 运营商漫游 WiFi Calling 分流（Vodafone DE + UK）
+
+针对境外漫游状态下的多卡 WiFi Calling（VoWiFi），将规则集与底层配置拆分为远程订阅 + 底层插件统一托管：
+
+1. **[Vodafone-DE-WiFiCalling.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Vodafone-DE-WiFiCalling.list)**（版本 **2026-12-21-vodafone-de-vowifi-1**，共 **7 条**规范化规则，绑定既有 `德国自动策略`，**必须排在 `UK-WiFiCalling.list` 之前**）：覆盖德国慕尼黑纯净 DoH（`doh.ffmuc.net`）、德国 `MCC 262` 3GPP ePDG/IMS 后缀、`vodafone-ip.de`、`vodafone.de` 及 AS3209 网段（`139.7.0.0/16`、`145.253.0.0/16`）。
+2. **[UK-WiFiCalling.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/UK-WiFiCalling.list)**（版本 **2026-12-21-uk-vowifi-1**，共 **3 条**规则，绑定 `英国自动策略`，紧排在 `Vodafone-DE-WiFiCalling.list` 之后）：覆盖英国 O2 / giffgaff 网段（`31.94.0.0/16`、`87.194.0.0/16`）与兜底后缀 `3gppnetwork.org`，消除本地 `[Rule]` 对远程规则的优先级遮蔽。
+3. **[Vodafone-DE-WiFiCalling.lpx](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Vodafone-DE-WiFiCalling.lpx)**（Loon V2 插件）：注入 `[General]` `real-ip`（避免 Fake-IP 导致机场远端 `1.1.1.1` 查询沃达丰权威 DNS 返回空应答）与 `include-tun`（强制接管 `139.7.0.0/16`、`145.253.0.0/16`），并在 `[Host]` 定向德国慕尼黑无过滤 DoH（`https://doh.ffmuc.net/dns-query`）。
+
+```text
+https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Vodafone-DE-WiFiCalling.list
+https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/UK-WiFiCalling.list
+https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Vodafone-DE-WiFiCalling.lpx
+```

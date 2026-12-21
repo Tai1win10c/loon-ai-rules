@@ -1,0 +1,12 @@
+# UK (O2 / giffgaff, MCC 234 / MNC 10) Roaming WiFi Calling Suite for Loon
+# Published: 2026-12-21
+# Revision: 2026-12-21-uk-vowifi-1
+# Suggested subscription policy: 英国自动策略
+# IMPORTANT: Place AFTER country-specific MCC rulesets (such as Vodafone-DE-WiFiCalling.list) because 3gppnetwork.org is a global fallback suffix.
+
+# > Telefonica UK (O2 / giffgaff) ePDG Netblocks
+IP-CIDR,31.94.0.0/16,no-resolve
+IP-CIDR,87.194.0.0/16,no-resolve
+
+# > 3GPP Public / Carrier ePDG Fallback Suffix
+DOMAIN-SUFFIX,3gppnetwork.org
