@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2026-12-21 — 补齐实测抓包发现的德国沃达丰 TS.43 鉴权与 eSIM 端点
+
+- `Vodafone-DE-WiFiCalling.list` 升级至 `2026-12-21-vodafone-de-vowifi-2`（共 9 条规范化规则，0 重复、0 冗余）：根据 iPhone 实测抓包补入 `DOMAIN-SUFFIX,entitlement.vodafone.com`（覆盖 iOS `Entitlement/2.0` 实际调用的 `de-prod.entitlement.vodafone.com:4445`）与 `DOMAIN,sm-v4-018-a-gtm.pr.go-esim.com`（德国沃达丰 G+D eSIM ES9+ 端点），防止落入美区兜底。
+- `Vodafone-DE-WiFiCalling.lpx` 同步补充 `*.entitlement.vodafone.com` 的 `real-ip` 与德国 DoH `[Host]` 映射，并新增 `[MITM]` 排除规则 `-*.entitlement.vodafone.com, -sm-v4-018-a-gtm.pr.go-esim.com` 避免全局抓包时干扰运营商鉴权证书校验。
+
 ## 2026-12-21 — 新增德国沃达丰与英国漫游 WiFi Calling 远程规则集及底层增强插件
 
 - 新增 `Vodafone-DE-WiFiCalling.list`（版本 `2026-12-21-vodafone-de-vowifi-1`，共 7 条规范化规则，0 重复、0 冗余）：覆盖 `doh.ffmuc.net`、`mcc262.3gppnetwork.org`、`mcc262.pub.3gppnetwork.org`、`vodafone-ip.de`、`vodafone.de` 以及 AS3209 网段 `139.7.0.0/16` 与 `145.253.0.0/16`，直接绑定既有 `德国自动策略`。
