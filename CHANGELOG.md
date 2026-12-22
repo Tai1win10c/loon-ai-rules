@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-22 — 云端入口、Apple 双表和稳定路由
+
+- AI-Suite 1161 → 1166（+17 / −12），Meta-Suite 60 → 62（+4 / −2），Apple-Direct 59 → 75（+27 / −11）。按规则集合统计，改写匹配类型计为一增一减。
+- Claude 增加 Google Cloud 和两个 AWS 区域入口，补入 Gemini 企业管理台。Apple AI 分组同步为 24 条。ChatGPT Voice 保持 859 个 IPv4 /32（+0 / −0）。
+- 移除 Manus 五个后缀，保留 Cue。收窄 Arkose、Google API 和 Apple CDN 匹配。撤下 LiveKit 整域及 Muse Workers 通配后缀，未确认的租户可能改走后续策略。
+- 新增 Apple 学校上传主机和 AS714 双栈覆盖，补齐 Meta AS32934 稳定 IPv4 区间。未采用爬虫、Webhook 或仅见于 BGP 的 Anthropic 地址。
+- AI-Suite.list 1166 条、Anthropic-Shared.list 13 条、Meta-Suite.list 62 条、Apple-Proxy.list 59 条、Apple-Direct.list 75 条、XiaoHongShu.list 6 条。
+
 ## 2026-12-22 — AI Agent 与可选媒体分流
 
 - 主表新增 Manus 和 Cue 六个后缀、Grok Bot 精确入口和 Azure OpenAI 后缀，将四个 Devin 精确主机合并到 devin.ai 后缀，净增 5 条，共 1161 条。Anthropic 共享表保持 13 条。

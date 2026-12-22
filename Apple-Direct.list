@@ -1,6 +1,6 @@
 # Apple Full Direct Suite for Loon (All Non-AI Apple Services)
 # Published: 2026-12-17
-# Revision: 2026-12-17-apple-direct-3
+# Revision: 2026-12-22-direct-1
 # Suggested subscription policy: DIRECT
 # IMPORTANT: Place AFTER AI-Suite.list and Apple Intelligence / Siri rulesets so Apple AI and Private Relay hosts match proxy rules first.
 # Intentionally excludes apple.news (blocked on direct CN networks) and third-party analytics. If using iRingo (WeatherKit / Maps) or Auto_Join_TF plugins in Loon, set pin=true on those plugins.
@@ -31,19 +31,30 @@ DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,musickit.net
 DOMAIN-SUFFIX,mzstatic.com
 DOMAIN-SUFFIX,shazam.com
+DOMAIN,upload.appleschoolcontent.com
 
 # > Apple Akamai / Edgekey / Akadns Load-Balancer & CNAME Routes (APNs, OCSP, OTA & Store CDNs)
-DOMAIN-SUFFIX,apple-support.akadns.net
-DOMAIN-SUFFIX,apple.com.akadns.net
-DOMAIN-SUFFIX,apple.com.edgekey.net
-DOMAIN-SUFFIX,apple.com.edgekey.net.globalredir.akadns.net
-DOMAIN-SUFFIX,cdn-apple.com.akadns.net
-DOMAIN-SUFFIX,courier-push-apple.com.akadns.net
-DOMAIN-SUFFIX,icloud.com.akadns.net
-DOMAIN-SUFFIX,itunes-apple.com.akadns.net
-DOMAIN-SUFFIX,ls-apple.com.akadns.net
-DOMAIN-SUFFIX,origin-apple.com.akadns.net
-DOMAIN-SUFFIX,push-apple.com.akadns.net
+DOMAIN,1.courier-push-apple.com.akadns.net
+DOMAIN,api-vs.push-apple.com.akadns.net
+DOMAIN,appldnld.apple.com.akadns.net
+DOMAIN,apple.com.edgekey.net.globalredir.akadns.net
+DOMAIN,buy-lb.itunes-apple.com.akadns.net
+DOMAIN,buy.itunes-apple.com.akadns.net
+DOMAIN,init-cdn.itunes-apple.com.akadns.net
+DOMAIN,itunes.apple.com.edgekey.net
+DOMAIN,mesu-cdn.apple.com.akadns.net
+DOMAIN,mesu-cdn.origin-apple.com.akadns.net
+DOMAIN,p01-swdownload.swu-apple.com.akadns.net
+DOMAIN,prod-support.apple-support.akadns.net
+DOMAIN,support-lb.apple-support.akadns.net
+DOMAIN,support.apple.com.edgesuite.net
+DOMAIN,swdist.apple.com.edgekey.net
+DOMAIN,swscan-cdn.apple.com.akadns.net
+DOMAIN,us-central-courier-4.push-apple.com.akadns.net
+DOMAIN,us-sw-courier-4.push-apple.com.akadns.net
+DOMAIN,www-cdn.icloud.com.akadns.net
+DOMAIN,www.apple.com.edgekey.net
+DOMAIN,www.icloud.com.edgesuite.net
 DOMAIN,appldnld.apple.com.edgesuite.net
 DOMAIN,apple-events.akamaized.net
 DOMAIN,p-events-delivery.akamaized.net
@@ -59,15 +70,20 @@ DOMAIN,notary-submissions-prod.s3.us-west-2.amazonaws.com
 
 # > Apple Official IPv4 & IPv6 Networks (AS714 / AS6185)
 IP-CIDR,17.0.0.0/8,no-resolve
+IP-CIDR,57.102.0.0/15,no-resolve
 IP-CIDR,63.92.224.0/19,no-resolve
 IP-CIDR,65.199.22.0/23,no-resolve
 IP-CIDR,139.178.128.0/18,no-resolve
 IP-CIDR,144.178.0.0/19,no-resolve
+IP-CIDR,144.178.32.0/22,no-resolve
 IP-CIDR,144.178.36.0/22,no-resolve
+IP-CIDR,144.178.40.0/21,no-resolve
 IP-CIDR,144.178.48.0/20,no-resolve
 IP-CIDR,192.35.50.0/24,no-resolve
 IP-CIDR,198.183.17.0/24,no-resolve
 IP-CIDR,205.180.175.0/24,no-resolve
 IP-CIDR6,2403:300::/32,no-resolve
+IP-CIDR6,2620:0:1b00::/48,no-resolve
 IP-CIDR6,2620:149::/32,no-resolve
 IP-CIDR6,2a01:b740::/32,no-resolve
+IP-CIDR6,2a01:b747::/32,no-resolve

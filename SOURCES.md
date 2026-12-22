@@ -1,5 +1,17 @@
 # 来源与核验状态
 
+## 2026-12-22 — 云端入口与路由复核
+
+基线 [301f6ff](https://github.com/Tai1win10c/loon-ai-rules/commit/301f6ff781c43d79f8f1c5ba51d93a7026d32f81)。以下评分衡量服务归属和用途，不保证实际连接。官方动态页面没有 Git SHA。
+
+- [Claude 网络说明](https://platform.claude.com/docs/en/api/ip-addresses)、[Google 托管入口](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/anthropic-managed)、[AWS 美西](https://docs.aws.amazon.com/claude-platform/latest/userguide/making-requests.html)及[美东示例](https://aws.amazon.com/blogs/machine-learning/implementing-multi-environment-access-for-claude-platform-on-aws/)支持 `claude.googleapis.com` 和 `aws-external-anthropic.{us-east-1,us-west-2}.api.aws`，分列精确主机，跨工作区共享，10/10。[Gemini 企业管理台](https://antigravity.google/docs/enterprise)为 `gemini.admin.google.com`，10/10。保留 Anthropic 官方两个 IPv4 和一个 IPv6 入站段，未从 [AS399358](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS399358) 推断额外用途。
+- [OpenAI Voice](https://openai.com/chatgpt-voice.json) 上游时间 `2026-12-11T18:32:40.905095+00:00`，859 个唯一 IPv4 /32，+0 / −0。[LiveKit](https://docs.livekit.io/deploy/admin/firewall/) 的信令和 TURN 由多个租户共用，撤下整域，等待专属主机。按本版排除范围移除五个 Manus 后缀，保留 [Cue](https://help.cue.im/en/articles/18457236-how-are-cue-and-manus-accounts-and-subscriptions-related)。
+- AI 基线 blob `c86a070db14055df4f365bbbc57ed46989a9e6cd` 的五个 googleapis.com 服务主机收窄为精确匹配。[Arkose 说明](https://developer.arkoselabs.com/docs/bot-manager-quickstart)和[原始清单](https://github.com/Tai1win10c/loon-ai-rules/commit/17b9b0600d1c67f3adb69b16def9c4233befc121)支持恢复 client-api 与 openai-api 两个独立主机，归属 8/10。通用验证可能影响其他产品，WhatsApp 专属入口仍归 Meta。
+- [Apple 企业网络](https://support.apple.com/en-us/101555) 列出的 `upload.appleschoolcontent.com` 用于学校 SFTP 上传，10/10。Apple-Proxy 基线 blob `89bdf469ded60441700ac1848694b4dcf9f22e74` 的 24 条整组同步至 AI 主表，六个补齐的中继、探测及指标主机也可能影响普通 iCloud，分组一致性 10/10。
+- Apple-Direct 基线 blob `0592bc881e9bf64a38562c74e24ffef6bfda37b4` 的 11 条 CDN 后缀替换为 21 个精确别名（9/10）。通过 [Google DoH](https://dns.google/resolve?name=swscan.apple.com&type=A) 追踪 courier.push、1-courier.push、api.push、swdownload、swscan、mesu、appldnld、itunes、init.itunes、www、support、buy.itunes 等 apple.com 主机和 www.icloud.com，并保留可解析的 globalredir 精确名。逐主机查 A、AAAA、CNAME，地区调度结果可能不同。
+- [AS714](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS714)、[AS6185](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS6185)、[AS32934](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934) 采用 12 月 8 日至 22 日 UTC 两端零时之间持续宣告的前缀，按地址族聚合并查 [RIPE 前缀归属](https://stat.ripe.net/data/prefix-overview/data.json?resource=57.102.0.0/16)，9/10。AS714 两个相邻 /16 合为 57.102.0.0/15，144.178.0.0/18 只补缺口，另补 2620:0:1b00::/48、2a01:b747::/32。AS6185 已覆盖。Meta 补 163.77.132.0/23、163.77.136.0/23、163.77.160.0/20，将 185.89.218.0/23 扩到 185.89.216.0/22。IP 可承载同厂商其他业务。
+- [Muse](https://muse.ai/) 的 CSP 包含 `*.meta-agents-apps.workers.dev`，只证明允许该模式。因 Workers 仅准精确主机，移除旧后缀。父级三类查询均无答案，不能推断子域停用，暂不猜测实例名。
+
 ## 首次发布：2026-10-27
 
 AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个平台重新核实全部接口；来源链接不等于本次已逐条验证。原文中的地区限制和“已验证”日期未直接沿用为当前结论。
