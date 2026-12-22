@@ -1,3 +1,7 @@
+# YouTube Media Stream Split for Loon
 # Revision: 2026-12-22-media-1
-# Optional. Use a stable same-region media proxy. Includes audio and embeds.
+# Suggested subscription policy: Stable low-cost same-region media proxy
+# Optional. Place BEFORE general Google/YouTube rulesets. Includes audio and embeds.
+# Sources and scope: README.md and SOURCES.md
+
 DOMAIN-SUFFIX,googlevideo.com

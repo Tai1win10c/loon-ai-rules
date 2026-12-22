@@ -1,5 +1,17 @@
 # 变更记录
 
+## 2026-12-22 — 仓库结构化整改、跨地域 CDN 修复与维护规范固化
+
+- **`AI-Suite.list` 重构至 `2026-12-22-rectify-1`（1171 条，`voice_ipv4=859`）**：
+  - 保留本轮新增的 Claude 云端网关（`claude.googleapis.com`、`aws-external-anthropic.{us-east-1,us-west-2}.api.aws`）、`gemini.admin.google.com` 及 5 个精确 `*.googleapis.com` 端点；恢复按现行口径保留的 5 个 `Manus` 后缀以及保障 ChatGPT 实时语音/人机验证一致性的 `livekit.cloud`、`arkoselabs.com` 后缀。
+  - 彻底清理原文件 IP 网段之后散落的 11 个临时追加分组，将全部 46 条域名归并回 IP 块之上的规范厂商分组，并与 `Apple-Proxy.list` 保持 24 == 24 Apple Intelligence 严格双向同步。
+- **`Meta-Suite.list` 更新至 `2026-12-22-routes-2`（63 条）**：保留新增 AS32934 IPv4 网段，恢复 Muse 专属租户后缀 `meta-agents-apps.workers.dev` 并完成全表确定性排序。
+- **`Apple-Direct.list` 更新至 `2026-12-22-direct-2`（63 条）**：保留 `upload.appleschoolcontent.com` 与新增 AS714 双栈网段，将 5 条连续 `144.178.*` 子网聚合为规范 `144.178.0.0/18`；将仅覆盖美区 DoH 节点的 21 条 Akamai 精确主机校正为 14 条 Apple 专有 Akamai 区域后缀（含新增 `swu-apple.com.akadns.net`、`apple.com.edgesuite.net`、`icloud.com.edgesuite.net`）+ 2 条精确 `akamaized.net` 入口，保障全球多地域 PoP 稳定直连。
+- **全量文档与自动化门禁升级**：
+  - 统一全部 10 个 `.list` 头部与分组内确定性排序（最终条数：`AI-Suite 1171`、`Meta-Suite 63`、`Apple-Direct 63`、`Apple-Proxy 59`、`Anthropic-Shared 13`、`Vodafone-DE-WiFiCalling 9`、`XiaoHongShu 6`、`UK-WiFiCalling 3`、`Instagram-Media 2`、`YouTube-Media 1`）。
+  - 重写 `README.md` 建立覆盖全部 10 个 `.list` + 1 个 `.lpx` 的单一事实「订阅总览与推荐优先级」总表，清理重复段落与过期备注；恢复 `SOURCES.md` 严格时间正序、升级顶部四层核查入口并补齐 `2026-12-21` VoWiFi 溯源。
+  - 新增 `AGENTS.md` 固化每日维护规范，升级 `scripts/validate_rules.py`（新增无重复分组、禁止 IP 后追加域名、Apple AI 双向对齐、非语音 CIDR 聚合检查、`.lpx` 校验及全 10 表 `README.md` 同步门禁）。
+
 ## 2026-12-22 — 云端入口、Apple 双表和稳定路由
 
 - AI-Suite 1161 → 1166（+17 / −12），Meta-Suite 60 → 62（+4 / −2），Apple-Direct 59 → 75（+27 / −11）。按规则集合统计，改写匹配类型计为一增一减。

@@ -1,17 +1,5 @@
 # 来源与核验状态
 
-## 2026-12-22 — 云端入口与路由复核
-
-基线 [301f6ff](https://github.com/Tai1win10c/loon-ai-rules/commit/301f6ff781c43d79f8f1c5ba51d93a7026d32f81)。以下评分衡量服务归属和用途，不保证实际连接。官方动态页面没有 Git SHA。
-
-- [Claude 网络说明](https://platform.claude.com/docs/en/api/ip-addresses)、[Google 托管入口](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/anthropic-managed)、[AWS 美西](https://docs.aws.amazon.com/claude-platform/latest/userguide/making-requests.html)及[美东示例](https://aws.amazon.com/blogs/machine-learning/implementing-multi-environment-access-for-claude-platform-on-aws/)支持 `claude.googleapis.com` 和 `aws-external-anthropic.{us-east-1,us-west-2}.api.aws`，分列精确主机，跨工作区共享，10/10。[Gemini 企业管理台](https://antigravity.google/docs/enterprise)为 `gemini.admin.google.com`，10/10。保留 Anthropic 官方两个 IPv4 和一个 IPv6 入站段，未从 [AS399358](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS399358) 推断额外用途。
-- [OpenAI Voice](https://openai.com/chatgpt-voice.json) 上游时间 `2026-12-11T18:32:40.905095+00:00`，859 个唯一 IPv4 /32，+0 / −0。[LiveKit](https://docs.livekit.io/deploy/admin/firewall/) 的信令和 TURN 由多个租户共用，撤下整域，等待专属主机。按本版排除范围移除五个 Manus 后缀，保留 [Cue](https://help.cue.im/en/articles/18457236-how-are-cue-and-manus-accounts-and-subscriptions-related)。
-- AI 基线 blob `c86a070db14055df4f365bbbc57ed46989a9e6cd` 的五个 googleapis.com 服务主机收窄为精确匹配。[Arkose 说明](https://developer.arkoselabs.com/docs/bot-manager-quickstart)和[原始清单](https://github.com/Tai1win10c/loon-ai-rules/commit/17b9b0600d1c67f3adb69b16def9c4233befc121)支持恢复 client-api 与 openai-api 两个独立主机，归属 8/10。通用验证可能影响其他产品，WhatsApp 专属入口仍归 Meta。
-- [Apple 企业网络](https://support.apple.com/en-us/101555) 列出的 `upload.appleschoolcontent.com` 用于学校 SFTP 上传，10/10。Apple-Proxy 基线 blob `89bdf469ded60441700ac1848694b4dcf9f22e74` 的 24 条整组同步至 AI 主表，六个补齐的中继、探测及指标主机也可能影响普通 iCloud，分组一致性 10/10。
-- Apple-Direct 基线 blob `0592bc881e9bf64a38562c74e24ffef6bfda37b4` 的 11 条 CDN 后缀替换为 21 个精确别名（9/10）。通过 [Google DoH](https://dns.google/resolve?name=swscan.apple.com&type=A) 追踪 courier.push、1-courier.push、api.push、swdownload、swscan、mesu、appldnld、itunes、init.itunes、www、support、buy.itunes 等 apple.com 主机和 www.icloud.com，并保留可解析的 globalredir 精确名。逐主机查 A、AAAA、CNAME，地区调度结果可能不同。
-- [AS714](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS714)、[AS6185](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS6185)、[AS32934](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934) 采用 12 月 8 日至 22 日 UTC 两端零时之间持续宣告的前缀，按地址族聚合并查 [RIPE 前缀归属](https://stat.ripe.net/data/prefix-overview/data.json?resource=57.102.0.0/16)，9/10。AS714 两个相邻 /16 合为 57.102.0.0/15，144.178.0.0/18 只补缺口，另补 2620:0:1b00::/48、2a01:b747::/32。AS6185 已覆盖。Meta 补 163.77.132.0/23、163.77.136.0/23、163.77.160.0/20，将 185.89.218.0/23 扩到 185.89.216.0/22。IP 可承载同厂商其他业务。
-- [Muse](https://muse.ai/) 的 CSP 包含 `*.meta-agents-apps.workers.dev`，只证明允许该模式。因 Workers 仅准精确主机，移除旧后缀。父级三类查询均无答案，不能推断子域停用，暂不猜测实例名。
-
 ## 首次发布：2026-10-27
 
 AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个平台重新核实全部接口；来源链接不等于本次已逐条验证。原文中的地区限制和“已验证”日期未直接沿用为当前结论。
@@ -25,26 +13,27 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - Loon 订阅规则：https://nsloon.app/docs/Rule/sub_rule/
   - 远程规则文件各行使用 Loon 规则语法，策略在订阅端绑定。
 
-### 待逐服务复核的基线来源
+### 四层常态化核查入口（L1–L3 维护索引）
 
-下列是维护入口，不表示本次已完整读取或验证全部域名。
+下列入口为每日自动化维护的权威核查清单（配合 [AGENTS.md](AGENTS.md) 执行；抓取失败保留现网规则并如实记录）：
 
-| 规则组 | 核查入口 |
-| --- | --- |
-| Apple Intelligence | https://github.com/SukkaW/Surge/blob/master/Source/non_ip/apple_intelligence.conf （社区来源，须交叉核验） |
-| Cursor | https://cursor.com/docs/enterprise/network-configuration ；https://cursor.com/help/troubleshooting/sign-in-domains |
-| GitHub Copilot | https://docs.github.com/en/copilot/reference/copilot-allowlist-reference |
-| Gemini | https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings |
-| Antigravity | https://antigravity.google/docs/enterprise |
-| Google DevTools AI | https://developer.chrome.com/docs/devtools/ai-assistance/get-started |
-| Google Labs | https://labs.google/fx/faq |
-| Google Opal | https://developers.google.com/opal/faq |
-| Claude Code | https://code.claude.com/docs/en/network-config |
-| Kiro | https://kiro.dev/docs/privacy-and-security/firewalls/ |
-| TRAE | https://docs.trae.ai/ide/troubleshoot-general-issues |
-| Cohere | https://cohere.com/saas-agreement （地域条款入口，不能替代网络清单） |
+| 层级 | 服务 / 源 | 核查入口 |
+| --- | --- | --- |
+| L1 动态 IP | OpenAI ChatGPT Voice | https://openai.com/chatgpt-voice.json |
+| L1 官方/BGP | Anthropic 入站 CIDR & AS399358 | https://platform.claude.com/docs/en/api/ip-addresses ；https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS399358 |
+| L1 BGP ASN | Meta AS32934 | https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934 |
+| L1 BGP ASN | Apple AS714 / AS6185 | https://support.apple.com/en-us/101555 ；https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS714 |
+| L2 官方文档 | OpenAI / ChatGPT / Codex | https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps |
+| L2 官方文档 | Claude Code / Desktop | https://code.claude.com/docs/en/network-config ；https://code.claude.com/docs/en/desktop |
+| L2 官方文档 | Cursor / Grok Build | https://cursor.com/docs/enterprise/network-configuration ；https://cursor.com/help/troubleshooting/sign-in-domains ；https://docs.grok.com/x-subscription/sign-in-domains |
+| L2 官方文档 | GitHub Copilot | https://docs.github.com/en/copilot/reference/copilot-allowlist-reference |
+| L2 官方文档 | Google Gemini / Vertex Live | https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings ；https://docs.cloud.google.com/gemini/platform/models/live-api/start-manage-session |
+| L2 官方文档 | Google Antigravity / Labs / Stitch / Opal | https://antigravity.google/docs/enterprise ；https://antigravity.google/docs/business/networking/ ；https://developer.chrome.com/docs/devtools/ai-assistance/get-started ；https://labs.google/fx/faq ；https://developers.google.com/opal/faq |
+| L2 官方文档 | Kiro / Devin / Manus & Cue | https://kiro.dev/docs/privacy-and-security/firewalls/ ；https://docs.devin.ai/desktop/devin-desktop-faq ；https://open.manus.im/docs/v2/website ；https://help.cue.im/en/articles/18457236-how-are-cue-and-manus-accounts-and-subscriptions-related |
+| L2 官方文档 | Meta / Quest / AI Glasses | https://help.managexr.com/en/articles/6994017-network-requirements ；https://engineering.fb.com/2026/09/23/security/private-processing-meta-ai-glasses/ |
+| L3 社区上游 | v2fly / SukkaW / OverseasAI / Loon-Script / blackmatrix7 / MetaCubeX / NSRingo / Net.Coffee | https://github.com/v2fly/domain-list-community/tree/master/data ；https://github.com/SukkaW/Surge ；https://github.com/viewer12/OverseasAI.list ；https://github.com/Tartarus2014/Loon-Script ；https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Loon ；https://github.com/MetaCubeX/meta-rules-dat ；https://ip.net.coffee/claude/site.html ；https://ip.net.coffee/gpt/site.html |
 
-其他组目前仅继承用户提供的域名，须查找对应官方来源后逐步补充。旧 Azure/CDN 主机和 ChatGPT Voice 地址需优先复核。Meta/Muse 关联已由官方公告确认；补充域名证据见下文。
+> 已移除项目说明：TRAE、Dify 及其他中国来源 AI（主表保留 Manus 与 Cue）均在排除范围内，不再列入常规核查入口。
 
 ## 维护判据
 
@@ -220,26 +209,34 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - 12 月 15 日确认 [ai.studio](https://ai.studio/) 跳转至 AI Studio 官网（9/10）；纳入裸域，保留对其用户部署子域的独立分流。
 - 主表 1156 条、Anthropic 可选表 13 条、Meta 独立表 60 条。复核 www.bing.com 精确规则仍缺席。
 
-## 2026-12-22 — AI Agent 与可选媒体分流
-
-按最新范围将 Manus 和 Cue 直接纳入主表。其他产品沿用原有来源限制。以下日期为核查日，分数评价用途证据，不代表每次都建立连接。
-
-- [Cue 账号说明](https://help.cue.im/en/articles/18457236-how-are-cue-and-manus-accounts-and-subscriptions-related)和 [Manus API](https://open.manus.im/docs/v2/website)支持 cue.im、manus.im、manus.ai，账号体系共用、订阅分开，官网和 API 10/10。
-- [临时预览](https://help.manus.im/en/articles/11813687-what-can-i-do-if-my-temporary-deployment-link-has-expired)和[发布站点](https://help.manus.im/en/articles/16354507-service-change-overview-how-service-change-affects-your-webdev-projects-and-website)分别对应 manus.computer、manus.space，10/10。包括其他用户发布的页面。[公开扫描](https://urlscan.io/result/01a18324-0b9d-716e-9941-705199a0791c/)显示 files.manuscdn.com，[社区规则](https://github.com/viewer12/OverseasAI.list/blob/main/rule/Surge/OverseasAI/OverseasAI.list)也收录 manuscdn.com，静态资源 9/10，可能包含大文件。
-- [grok.bot](https://grok.bot/) 指向 Grok Bot 产品页，精确入口 10/10。[官方帮助](https://grok.com/help/grok-bot)说明使用 Build 账号。[社区 CSP 记录](https://siteinfo.verkosta.info/grok.com)中的 grok-sandbox.com、cursorvm.com、groktpcontent.com 和 agent-stores 区域 S3 主机已覆盖，未重复加入。允许连接不能证明每次调用。设备分流不控制云端虚拟机的出口。
-- [NullGen 社区清单](https://nullgen.ai/block/muse)同时列出 meta-agents-apps.workers.dev 与其子域，改为租户内后缀，覆盖依据 8/10，子域实际承载的具体功能 6/10。可能包含同租户其他应用，未扩大到整个 workers.dev。
-- [YouTube 播放记录](https://github.com/nukeop/nuclear/discussions/2218)记录 googlevideo.com 的 videoplayback，音视频 9/10，包含嵌入播放等。[Instagram 开发者样本](https://github.com/dilame/instagram-private-api/issues/1518)显示同一 scontent 区域节点提供头像与视频，混合媒体 9/10，无法保证覆盖所有客户端。两份订阅均可单独停用。
-- [Loon 匹配优先级](https://nsloon.app/docs/Rule/)和[通配符语法](https://nsloon.app/docs/Rule/domain_rule/)。Instagram 媒体规则有意优先于 Meta 表的宽后缀，保留停用后的默认行为。[YouTube 地区说明](https://support.google.com/youtube/answer/16604211)列出多种位置来源，跨出口无法承诺地区不变。
-- 主表 1161 条，Anthropic 13 条，Meta 60 条，YouTube 媒体 1 条，Instagram 媒体 2 条。
-
 ## 2026-12-17 — Apple 双层独立订阅（Apple-Proxy + Apple-Direct）
 
 - **`Apple-Proxy.list`（`2026-12-17-apple-proxy-1`，59 条）**：综合 `AI-Suite.list` / `v2fly`（`apple-intelligence`、`apple-tvplus`、`formula1`）及 `NSRingo`（`TVKit v4.0.0`、`News v3.2.1`）实测主机清单，涵盖 Siri / Apple Intelligence / PCC、Apple TV+ 与体育直播（含 F1 / `umc-tempo-api.apple.com` / `linear.tv.apple.com` / `sports.apple.com` / `f1tv.com`）、Apple News / News+（含 `news-edge`、`news-sports-events`、`news-assets` 等）与 Apple Fitness+（`amp-api.fitness.apple.com`），并经 DNS 实测剔除无解析无效主机。
 - **`Apple-Direct.list`（`2026-12-17-apple-direct-3`，59 条）**：依据 [Apple 官方企业网络产品主机文档](https://support.apple.com/en-us/101555)、Apple 官方 AS714 / AS6185 双栈路由宣告，并对照社区拆分的多份 Apple 规则集（AppleAccount / AppleID / AppleDev / Apple / AppleMedia / AppleMail / AppleFirmware / AppStore）逐条去重筛选；吸纳真实在用的短链/媒体/开发者域名、Akamai/Akadns/Edgekey 负载均衡 CNAME 以及官方 IPv4/IPv6 网段，剔除 WHOIS 商标抢注垃圾域名、非 Apple 公司的 `AppleDaily`、地区受限的 `apple.news` 与第三方统计主机。
 - 在 Loon 中按顺序将 `Apple-Proxy.list`（美区代理）置于 `Apple-Direct.list`（`DIRECT`）之前，必要时对 WeatherKit / Maps / TestFlight 插件启用 `pin=true`。
 
-## 2026-12-22 — 其他服务交叉检查
+## 2026-12-21 — 运营商漫游 WiFi Calling（Vodafone DE + UK）
 
-- [Microsoft Foundry 官方端点格式](https://learn.microsoft.com/en-us/azure/ai-studio/ai-services/concepts/endpoints)确认 openai.azure.com 下的 Azure OpenAI 资源，10/10。覆盖各租户，未扩到整个 Azure。参考 [OverseasAI](https://github.com/viewer12/OverseasAI.list/blob/main/rule/Surge/OverseasAI/OverseasAI.list)，核查时文件 Git blob 为 53ca1244954fe127e413a413161cc8e2fef4e3fe。
-- [社区主机清单](https://gist.github.com/andhxl/503572f73566c2ab41020376ddc7ed20)与上述规则收录 devin.ai，社区清单明确列出其子域。结合 [Devin 官方部署指南](https://docs.devin.ai/enterprise/deployment/overview)及前次桌面文档，用一个后缀覆盖主站、原有四个主机及同域的企业服务，平台归属 9/10，具体子域是否必需未确认。
-- [OpenAI 语音 JSON](https://openai.com/chatgpt-voice.json) 12 月 22 日复核仍为 12 月 11 日快照，859 个 IPv4 /32 相同。对照 [Claude 网络要求](https://code.claude.com/docs/en/network-config)、[Antigravity](https://antigravity.google/docs/business/networking/)及 [GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)，未扩入通用云身份、项目管理和整域 CDN。保留 Copilot 专用规则，www.bing.com 仍未收录。
+- **`Vodafone-DE-WiFiCalling.list`（`2026-12-21-vodafone-de-vowifi-2`，9 条）与 `Vodafone-DE-WiFiCalling.lpx`**：
+  - 依据 3GPP TS 23.003 MCC 262 命名规范（`mcc262.3gppnetwork.org`、`mcc262.pub.3gppnetwork.org`）、Vodafone Germany AS3209 核心/ePDG/权威 DNS 网段（`139.7.0.0/16`、`145.253.0.0/16`）与 CNAME 网关（`vodafone-ip.de`、`vodafone.de`），配合 Freifunk München（AS65093）德国本土无过滤 DoH（`doh.ffmuc.net`）解析地理敏感 ePDG 记录（10/10）。
+  - 结合 iPhone 实机抓包补入 iOS TS.43 运营商鉴权后缀 `entitlement.vodafone.com`（实测 `de-prod.entitlement.vodafone.com:4445`）与 G+D eSIM ES9+ 精确端点 `sm-v4-018-a-gtm.pr.go-esim.com`（10/10），并在 `.lpx` 插件中注入 `real-ip`、`include-tun`、德国定向 `[Host]` DoH 与 `[MITM]` 排除项，防止证书校验异常。
+- **`UK-WiFiCalling.list`（`2026-12-21-uk-vowifi-1`，3 条）**：覆盖 Telefonica UK（O2 / giffgaff）ePDG 网段 `31.94.0.0/16`、`87.194.0.0/16` 及全局兜底后缀 `3gppnetwork.org`（9/10），须排在德国等特定 MCC 规则集之后。
+
+## 2026-12-22 — AI Agent、云端网关、ASN 扩容与仓库结构化整改
+
+按最新范围将 Manus 和 Cue 保留在主表内正常维护，其他产品沿用原有来源限制。以下日期为核查日，分数评价用途证据，不代表每次都建立连接。
+
+- **Manus / Cue / Grok Bot / Devin / Azure OpenAI**：
+  - [Cue 账号说明](https://help.cue.im/en/articles/18457236-how-are-cue-and-manus-accounts-and-subscriptions-related)、[Manus API](https://open.manus.im/docs/v2/website)、[临时预览](https://help.manus.im/en/articles/11813687-what-can-i-do-if-my-temporary-deployment-link-has-expired)与[发布站点](https://help.manus.im/en/articles/16354507-service-change-overview-how-service-change-affects-your-webdev-projects-and-website)支持 `cue.im`、`manus.im`、`manus.ai`、`manus.computer`、`manus.space`（10/10）；[公开扫描](https://urlscan.io/result/01a18324-0b9d-716e-9941-705199a0791c/)与 [OverseasAI](https://github.com/viewer12/OverseasAI.list/blob/main/rule/Surge/OverseasAI/OverseasAI.list)（blob `53ca1244954fe127e413a413161cc8e2fef4e3fe`）支持 `manuscdn.com`（9/10）。
+  - [grok.bot](https://grok.bot/)（10/10）、[Microsoft Foundry Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-studio/ai-services/concepts/endpoints)（`openai.azure.com`，10/10）、[Devin 官方部署指南](https://docs.devin.ai/enterprise/deployment/overview)（折叠为 `DOMAIN-SUFFIX,devin.ai`，9/10）。
+- **Claude 云端网关与 Gemini 企业管理台**：
+  - [Claude 网络说明](https://platform.claude.com/docs/en/api/ip-addresses)、[Google 托管入口](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/anthropic-managed)、[AWS 美西](https://docs.aws.amazon.com/claude-platform/latest/userguide/making-requests.html)及[美东示例](https://aws.amazon.com/blogs/machine-learning/implementing-multi-environment-access-for-claude-platform-on-aws/)确认 `claude.googleapis.com` 与 `aws-external-anthropic.{us-east-1,us-west-2}.api.aws`（10/10）；[Gemini 企业管理台](https://antigravity.google/docs/enterprise)确认 `gemini.admin.google.com`（10/10）。五个单主机 `*.googleapis.com` 端点（`aisandbox-pa`、`robinfrontend-pa`、`geller-pa`、`generativelanguage`、`proactivebackend-pa`）规范为精确 `DOMAIN`。
+- **可选媒体分流**：
+  - [YouTube 播放记录](https://github.com/nukeop/nuclear/discussions/2218)与 [Instagram 开发者样本](https://github.com/dilame/instagram-private-api/issues/1518)支持独立拆分 `YouTube-Media.list`（1 条，`googlevideo.com`，9/10）与 `Instagram-Media.list`（2 条，`scontent*.cdninstagram.com`，9/10），须排在通用规则前。[Loon 规则语法](https://nsloon.app/docs/Rule/domain_rule/)
+- **Apple / Meta 官方网段与全球 PoP 专有区校正**：
+  - [Apple 企业网络 101555](https://support.apple.com/en-us/101555) 新增 `upload.appleschoolcontent.com`（10/10）。
+  - [RIPE RIS AS714](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS714) 与 [AS32934](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934) 核查稳定持续宣告前缀（9/10）：`Apple-Direct.list` 补入 `57.102.0.0/15`、`2620:0:1b00::/48`、`2a01:b747::/32` 并将 `144.178.*` 连续段聚合为 `144.178.0.0/18`；`Meta-Suite.list` 补入 `163.77.132.0/23`、`163.77.136.0/23`、`163.77.160.0/20` 并将 `185.89.218.0/23` 扩展为 `185.89.216.0/22`。
+  - `Apple-Direct.list` 保留 Apple 专有 Akamai 区域后缀（含新增 `swu-apple.com.akadns.net`、`apple.com.edgesuite.net`、`icloud.com.edgesuite.net`）以保证全球多地域 DNS PoP 均可直连；`Meta-Suite.list` 保留 Muse 专属租户后缀 `meta-agents-apps.workers.dev`；`AI-Suite.list` 保留 `livekit.cloud` 与 `arkoselabs.com` 后缀保障 ChatGPT 实时语音与人机验证同出口。
+- **结构化整改（`2026-12-22-rectify-1`）**：
+  - [OpenAI 语音 JSON](https://openai.com/chatgpt-voice.json) 复核仍为 `2026-12-11T18:32:40.905095+00:00`（859 个 IPv4 `/32`）。
+  - 彻底清理 `AI-Suite.list` 尾部（IP 段之后）散落的 46 条临时域名并归并至 IP 段之上的规范厂商分组；`AI-Suite.list`（1171 条）与 `Apple-Proxy.list`（59 条）在 Apple Intelligence 分组实现 24 == 24 严格双向同步；全量 10 个 `.list` 确定性排序并接入 `AGENTS.md` 与 `scripts/validate_rules.py` 强制门禁。

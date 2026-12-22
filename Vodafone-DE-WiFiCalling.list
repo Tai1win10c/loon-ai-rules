@@ -14,9 +14,9 @@ DOMAIN-SUFFIX,mcc262.3gppnetwork.org
 DOMAIN-SUFFIX,mcc262.pub.3gppnetwork.org
 
 # > Vodafone Germany ePDG CNAME Gateways, iOS TS.43 Carrier Entitlement (port 4445) & eSIM ES9+ Endpoints
+DOMAIN-SUFFIX,entitlement.vodafone.com
 DOMAIN-SUFFIX,vodafone-ip.de
 DOMAIN-SUFFIX,vodafone.de
-DOMAIN-SUFFIX,entitlement.vodafone.com
 DOMAIN,sm-v4-018-a-gtm.pr.go-esim.com
 
 # > Vodafone Germany AS3209 Mobile Core / ePDG (UDP 500/4500 IKEv2 & NAT-T) & Authoritative DNS Netblocks

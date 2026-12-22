@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated validation, deduplication, circuit-breaker, count-sync, and privacy gate for loon-ai-rules."""
+"""Automated validation, deduplication, parity, plugin, circuit-breaker, README-sync, and privacy gate for loon-ai-rules."""
 
 from __future__ import annotations
 
@@ -41,6 +41,14 @@ ALLOWED_TYPES = frozenset({
     "IP-CIDR6",
 })
 
+NON_IP_TYPES = frozenset({
+    "DOMAIN",
+    "DOMAIN-SUFFIX",
+    "DOMAIN-WILDCARD",
+    "DOMAIN-KEYWORD",
+    "USER-AGENT",
+})
+
 FORBIDDEN_POLICY_TOKENS = frozenset({
     "DIRECT",
     "PROXY",
@@ -51,7 +59,7 @@ FORBIDDEN_POLICY_TOKENS = frozenset({
 })
 
 FORBIDDEN_EXACT_OR_SUFFIX_DOMAINS = frozenset({
-    # Excluded China-origin AI services
+    # Excluded China-origin AI services (Manus and Cue are intentionally retained)
     "trae.ai",
     "traeapi.us",
     "trae-api-sg.mchost.guru",
@@ -119,6 +127,7 @@ DOMAIN_RE = re.compile(
 )
 REVISION_RE = re.compile(r"^# Revision:\s*(\d{4}-\d{2}-\d{2}-[a-z0-9-]+)\s*$", re.MULTILINE)
 FULLWIDTH_RE = re.compile(r"[，。；：！？（）【】「」『』、“”‘’]")
+LPX_SECTION_RE = re.compile(r"^\[[A-Za-z0-9_-]+\]$")
 
 SECRET_PATTERNS = (
     re.compile(r"BEGIN [A-Z0-9 ]*PRIVATE KEY"),
@@ -164,7 +173,7 @@ def parse_and_validate_list(path: Path, errors: list[str]) -> dict:
         text = raw.decode("utf-8")
     except UnicodeDecodeError as exc:
         errors.append(f"{name}: invalid UTF-8 ({exc})")
-        return {"revision": None, "rules": [], "voice_ipv4_count": 0}
+        return {"revision": None, "rules": [], "voice_ipv4_count": 0, "apple_ai_rules": []}
 
     rev_match = REVISION_RE.search(text)
     if not rev_match:
@@ -172,22 +181,34 @@ def parse_and_validate_list(path: Path, errors: list[str]) -> dict:
     revision = rev_match.group(1) if rev_match else None
 
     seen_lines: dict[str, int] = {}
+    seen_sections: dict[str, int] = {}
     exact_domains: dict[str, int] = {}
     suffix_domains: dict[str, int] = {}
     networks_v4: list[tuple[ipaddress.IPv4Network, int]] = []
     networks_v6: list[tuple[ipaddress.IPv6Network, int]] = []
+    non_voice_v4: list[ipaddress.IPv4Network] = []
+    non_voice_v6: list[ipaddress.IPv6Network] = []
     rules: list[str] = []
 
     in_official_voice_block = False
     in_apple_ai_block = False
+    seen_ip_rule = False
     voice_ipv4_count = 0
     apple_ai_rules: list[str] = []
 
     for lineno, line in enumerate(text.splitlines(), 1):
         if line.startswith("# > "):
             stripped_hdr = line.strip()
+            if stripped_hdr in seen_sections:
+                errors.append(
+                    f"{name}:{lineno}: duplicate section header '{stripped_hdr}' "
+                    f"(first seen at line {seen_sections[stripped_hdr]})"
+                )
+            else:
+                seen_sections[stripped_hdr] = lineno
             in_official_voice_block = stripped_hdr == "# > ChatGPT Voice — official destination IPs"
-            in_apple_ai_block = stripped_hdr == "# > Apple Intelligence / Siri ChatGPT"
+            in_apple_ai_block = stripped_hdr.startswith("# > Apple Intelligence")
+
         if not line or line.startswith("#"):
             if line and line != line.rstrip():
                 errors.append(f"{name}:{lineno}: trailing whitespace on comment line")
@@ -213,6 +234,15 @@ def parse_and_validate_list(path: Path, errors: list[str]) -> dict:
         if rtype not in ALLOWED_TYPES:
             errors.append(f"{name}:{lineno}: unsupported rule type '{rtype}' in '{line}'")
             continue
+
+        if name == "AI-Suite.list":
+            if rtype in ("IP-CIDR", "IP-CIDR6"):
+                seen_ip_rule = True
+            elif seen_ip_rule and rtype in NON_IP_TYPES:
+                errors.append(
+                    f"{name}:{lineno}: non-IP rule '{line}' appears after IP-CIDR blocks "
+                    f"(place all domain sections above IP blocks)"
+                )
 
         for tok in parts[2:]:
             if tok.strip().upper() in FORBIDDEN_POLICY_TOKENS:
@@ -253,7 +283,9 @@ def parse_and_validate_list(path: Path, errors: list[str]) -> dict:
 
         elif rtype in ("IP-CIDR", "IP-CIDR6"):
             if len(parts) != 3 or parts[2] != "no-resolve":
-                errors.append(f"{name}:{lineno}: {rtype} must have exact format '{rtype},<cidr>,no-resolve', got '{line}'")
+                errors.append(
+                    f"{name}:{lineno}: {rtype} must have exact format '{rtype},<cidr>,no-resolve', got '{line}'"
+                )
                 continue
             cidr_str = parts[1]
             try:
@@ -266,15 +298,20 @@ def parse_and_validate_list(path: Path, errors: list[str]) -> dict:
                 errors.append(f"{name}:{lineno}: invalid or non-canonical {rtype} '{cidr_str}' ({exc})")
                 continue
             if cidr_str != net.with_prefixlen:
-                errors.append(f"{name}:{lineno}: non-canonical CIDR notation '{cidr_str}', expected '{net.with_prefixlen}'")
+                errors.append(
+                    f"{name}:{lineno}: non-canonical CIDR notation '{cidr_str}', expected '{net.with_prefixlen}'"
+                )
             if not is_public_routable_network(net):
                 errors.append(f"{name}:{lineno}: non-public / reserved network '{cidr_str}' is forbidden")
             if isinstance(net, ipaddress.IPv4Network):
                 networks_v4.append((net, lineno))
                 if in_official_voice_block:
                     voice_ipv4_count += 1
+                else:
+                    non_voice_v4.append(net)
             else:
                 networks_v6.append((net, lineno))
+                non_voice_v6.append(net)
 
     # Intra-file domain suffix redundancy check
     for dom, dline in exact_domains.items():
@@ -300,12 +337,76 @@ def parse_and_validate_list(path: Path, errors: list[str]) -> dict:
             if idx != jdx and net_a.subnet_of(net_b):
                 errors.append(f"{name}:{aline}: redundant IPv6 '{net_a}' covered by '{net_b}' at line {bline}")
 
+    # Enforce CIDR aggregation on non-Voice ASN/static IP blocks
+    if len(non_voice_v4) > 1:
+        collapsed_v4 = list(ipaddress.collapse_addresses(non_voice_v4))
+        if len(collapsed_v4) < len(non_voice_v4):
+            errors.append(
+                f"{name}: adjacent IPv4 CIDRs can be collapsed from {len(non_voice_v4)} to {len(collapsed_v4)} "
+                f"via ipaddress.collapse_addresses()"
+            )
+    if len(non_voice_v6) > 1:
+        collapsed_v6 = list(ipaddress.collapse_addresses(non_voice_v6))
+        if len(collapsed_v6) < len(non_voice_v6):
+            errors.append(
+                f"{name}: adjacent IPv6 CIDRs can be collapsed from {len(non_voice_v6)} to {len(collapsed_v6)} "
+                f"via ipaddress.collapse_addresses()"
+            )
+
     return {
         "revision": revision,
         "rules": rules,
         "voice_ipv4_count": voice_ipv4_count,
         "apple_ai_rules": apple_ai_rules,
     }
+
+
+def validate_lpx_plugins(errors: list[str]) -> list[str]:
+    plugins = sorted(REPO_ROOT.glob("*.lpx"))
+    names = []
+    for path in plugins:
+        name = path.name
+        names.append(name)
+        raw = path.read_bytes()
+        if b"\r" in raw:
+            errors.append(f"{name}: contains CRLF (\\r); must use LF line endings")
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            errors.append(f"{name}: invalid UTF-8 ({exc})")
+            continue
+
+        has_name = False
+        has_desc = False
+        has_author = False
+        sections_seen = 0
+        for lineno, line in enumerate(text.splitlines(), 1):
+            if line and line != line.rstrip():
+                errors.append(f"{name}:{lineno}: trailing whitespace")
+            if not line:
+                continue
+            if line.startswith("#!name"):
+                has_name = True
+            elif line.startswith("#!desc"):
+                has_desc = True
+            elif line.startswith("#!author"):
+                if "Tai1win10c" not in line:
+                    errors.append(f"{name}:{lineno}: #!author must be Tai1win10c, got '{line}'")
+                has_author = True
+            elif line.startswith("["):
+                if not LPX_SECTION_RE.match(line):
+                    errors.append(f"{name}:{lineno}: malformed plugin section header '{line}'")
+                sections_seen += 1
+
+        if not has_name:
+            errors.append(f"{name}: missing #!name metadata")
+        if not has_desc:
+            errors.append(f"{name}: missing #!desc metadata")
+        if not has_author:
+            errors.append(f"{name}: missing #!author metadata")
+        if sections_seen == 0:
+            errors.append(f"{name}: missing [General]/[Host]/[MITM] plugin sections")
+    return names
 
 
 def check_cross_file_constraints(parsed: dict[str, dict], errors: list[str]) -> None:
@@ -324,64 +425,55 @@ def check_cross_file_constraints(parsed: dict[str, dict], errors: list[str]) -> 
     if overlap_apple:
         errors.append(f"Identical rule lines shared between Apple-Proxy.list and Apple-Direct.list: {overlap_apple}")
 
-    # 3. Apple Intelligence rules in AI-Suite.list must also exist in Apple-Proxy.list
-    ap_proxy_set = set(parsed["Apple-Proxy.list"]["rules"])
-    missing_apple_ai = [r for r in parsed["AI-Suite.list"].get("apple_ai_rules", []) if r not in ap_proxy_set]
-    if missing_apple_ai:
-        errors.append(
-            f"Apple Intelligence rules in AI-Suite.list missing from Apple-Proxy.list (must dual-sync): {missing_apple_ai}"
-        )
+    # 3. Bidirectional 1:1 parity on Apple Intelligence / Siri PCC rules between AI-Suite.list and Apple-Proxy.list
+    ai_apple = set(parsed["AI-Suite.list"].get("apple_ai_rules", []))
+    ap_apple = set(parsed["Apple-Proxy.list"].get("apple_ai_rules", []))
+    if not ai_apple or not ap_apple:
+        errors.append("Missing '# > Apple Intelligence...' section in AI-Suite.list or Apple-Proxy.list")
+    else:
+        only_in_ai = sorted(ai_apple - ap_apple)
+        only_in_ap = sorted(ap_apple - ai_apple)
+        if only_in_ai:
+            errors.append(
+                f"Apple Intelligence rules in AI-Suite.list missing from Apple-Proxy.list (must dual-sync): {only_in_ai}"
+            )
+        if only_in_ap:
+            errors.append(
+                f"Apple Intelligence rules in Apple-Proxy.list missing from AI-Suite.list (must dual-sync): {only_in_ap}"
+            )
 
 
-def check_readme_consistency(parsed: dict[str, dict], errors: list[str]) -> None:
+def check_readme_consistency(list_files: list[str], parsed: dict[str, dict], errors: list[str]) -> None:
     readme_path = REPO_ROOT / "README.md"
     if not readme_path.exists():
         errors.append("README.md is missing")
         return
     readme = readme_path.read_text(encoding="utf-8")
 
-    # Verify revisions appear in README.md for versioned sections
-    for fname in (
-        "AI-Suite.list",
-        "Anthropic-Shared.list",
-        "Meta-Suite.list",
-        "Apple-Proxy.list",
-        "Apple-Direct.list",
-        "Vodafone-DE-WiFiCalling.list",
-        "UK-WiFiCalling.list",
-    ):
-        rev = parsed[fname]["revision"]
-        if rev and rev not in readme:
-            errors.append(f"README.md out of sync: missing revision '{rev}' for {fname}")
-
-    # Verify exact rule counts in README.md
+    # 1. Verify top summary for AI-Suite.list and ChatGPT Voice IPv4 count
+    ai_rev = parsed["AI-Suite.list"]["revision"]
     ai_cnt = len(parsed["AI-Suite.list"]["rules"])
-    anth_cnt = len(parsed["Anthropic-Shared.list"]["rules"])
-    meta_cnt = len(parsed["Meta-Suite.list"]["rules"])
-    ap_proxy_cnt = len(parsed["Apple-Proxy.list"]["rules"])
-    ap_direct_cnt = len(parsed["Apple-Direct.list"]["rules"])
-    yt_cnt = len(parsed["YouTube-Media.list"]["rules"])
-    ig_cnt = len(parsed["Instagram-Media.list"]["rules"])
-    vf_cnt = len(parsed["Vodafone-DE-WiFiCalling.list"]["rules"])
-    uk_cnt = len(parsed["UK-WiFiCalling.list"]["rules"])
     voice_cnt = parsed["AI-Suite.list"]["voice_ipv4_count"]
 
-    expected_patterns = [
-        ("AI-Suite.list header count", rf"有效规则\s*\*\*{ai_cnt}\s*条\*\*"),
-        ("AI-Suite.list sync count", rf"(?:当前文本含|主表)\s*{ai_cnt}\s*条"),
-        ("AI-Suite.list voice IPv4 count", rf"包含\s*{voice_cnt}\s*个\s*IPv4\s*/32"),
-        ("Anthropic-Shared.list count", rf"Anthropic-Shared\.list\*\*，版本\s*\*\*[^*]+\*\*，共\s*\*\*{anth_cnt}\s*条"),
-        ("Meta-Suite.list count", rf"网段合计\s*\*\*{meta_cnt}\s*条\*\*"),
-        ("Apple-Proxy.list count", rf"Apple-Proxy\.list\)\*\*（版本\s*\*\*[^*]+\*\*，共\s*\*\*{ap_proxy_cnt}\s*条\*\*"),
-        ("Apple-Direct.list count", rf"Apple-Direct\.list\)\*\*（版本\s*\*\*[^*]+\*\*，共\s*\*\*{ap_direct_cnt}\s*条\*\*"),
-        ("YouTube-Media.list count", rf"YouTube-Media\.list\)\s*{yt_cnt}\s*条"),
-        ("Instagram-Media.list count", rf"Instagram-Media\.list\)\s*{ig_cnt}\s*条"),
-        ("Vodafone-DE-WiFiCalling.list count", rf"Vodafone-DE-WiFiCalling\.list\)\*\*（版本\s*\*\*[^*]+\*\*，共\s*\*\*{vf_cnt}\s*条\*\*"),
-        ("UK-WiFiCalling.list count", rf"UK-WiFiCalling\.list\)\*\*（版本\s*\*\*[^*]+\*\*，共\s*\*\*{uk_cnt}\s*条\*\*"),
-    ]
-    for label, pat in expected_patterns:
-        if not re.search(pat, readme):
-            errors.append(f"README.md out of sync for {label} (expected pattern /{pat}/)")
+    if ai_rev and not re.search(rf"当前版本：\*\*{re.escape(ai_rev)}\*\*。有效规则\s*\*\*{ai_cnt}\s*条\*\*", readme):
+        errors.append(
+            f"README.md top summary out of sync (expected '当前版本：**{ai_rev}**。有效规则 **{ai_cnt} 条**')"
+        )
+    if not re.search(rf"包含\s*{voice_cnt}\s*个\s*IPv4\s*/32", readme):
+        errors.append(f"README.md out of sync for ChatGPT Voice IPv4 count (expected '包含 {voice_cnt} 个 IPv4 /32')")
+
+    # 2. Verify Master Subscription Table row for ALL .list files
+    for fname in list_files:
+        rev = parsed[fname]["revision"]
+        cnt = len(parsed[fname]["rules"])
+        if not rev:
+            continue
+        row_pat = rf"\[{re.escape(fname)}\]\([^)]+\)\s*\|\s*`{re.escape(rev)}`\s*\|\s*\*\*{cnt}\s*条\*\*"
+        if not re.search(row_pat, readme):
+            errors.append(
+                f"README.md Master Table out of sync for {fname} "
+                f"(expected row with `[{fname}](...) | `{rev}` | **{cnt} 条**`)"
+            )
 
 
 def count_head_rules(rel_path: str) -> tuple[int | None, int | None]:
@@ -490,7 +582,7 @@ def main() -> int:
     ap.add_argument(
         "--skip-readme-sync",
         action="store_true",
-        help="Validate .list files and print exact counts before updating README.md.",
+        help="Validate .list/.lpx files and print exact counts before updating README.md.",
     )
     args = ap.parse_args()
 
@@ -508,9 +600,10 @@ def main() -> int:
             continue
         parsed[fname] = parse_and_validate_list(fpath, errors)
 
+    lpx_plugins = validate_lpx_plugins(errors)
     check_cross_file_constraints(parsed, errors)
     if not args.skip_readme_sync:
-        check_readme_consistency(parsed, errors)
+        check_readme_consistency(list_files, parsed, errors)
     diffs = check_circuit_breaker(list_files, parsed, args.allow_large_delete, args.max_drop_ratio, errors)
     check_privacy_and_git_identity(errors)
 
@@ -521,6 +614,8 @@ def main() -> int:
         delta_str = "" if old_cnt is None else f" (delta vs HEAD: {new_cnt - old_cnt:+d})"
         extra = f", voice_ipv4={info['voice_ipv4_count']}" if fname == "AI-Suite.list" else ""
         print(f"  {fname:<30} rev={str(info['revision']):<32} rules={new_cnt:<5}{extra}{delta_str}")
+    if lpx_plugins:
+        print(f"  Plugins validated: {', '.join(lpx_plugins)}")
 
     if errors:
         print(f"\nVALIDATION FAILED ({len(errors)} issue(s)):", file=sys.stderr)
@@ -528,7 +623,10 @@ def main() -> int:
             print(f"  [FAIL] {err}", file=sys.stderr)
         return 1
 
-    print("\nALL CHECKS PASSED (syntax, CIDR canonicalization, dedup, README sync, circuit-breaker, privacy & Git identity).")
+    print(
+        "\nALL CHECKS PASSED (syntax, CIDR canonicalization, dedup, section order, Apple AI parity, "
+        "LPX plugins, README sync, circuit-breaker, privacy & Git identity)."
+    )
     return 0
 
 

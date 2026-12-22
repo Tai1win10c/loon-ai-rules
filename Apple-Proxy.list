@@ -5,6 +5,7 @@
 # IMPORTANT: Place BEFORE Apple-Direct.list so Apple AI, Apple TV+ / Sports (F1 / MLS), Apple News+, and Fitness+ match proxy rules before general Apple DIRECT rules.
 
 # > Apple Intelligence, Siri AI, Private Cloud Compute & Region Detection
+DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN,api-siri-prod.apple.com
 DOMAIN,apple-carry-relay.cloudflare.com
 DOMAIN,apple-relay.akamaized.net
@@ -27,7 +28,6 @@ DOMAIN,mask.icloud.com
 DOMAIN,metrics.icloud.com
 DOMAIN,probe.icloud.com
 DOMAIN,seed.siri.apple.com
-DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN,wps.apple.com
 
 # > Apple TV+, Apple Sports & Live Sports Streaming (Formula 1 / F1 / MLS / MLB)

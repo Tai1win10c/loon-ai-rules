@@ -1,54 +1,55 @@
 # Meta Suite for Loon
-# Revision: 2026-12-22-routes-1
+# Revision: 2026-12-22-routes-2
 # Optional subscription. Set your routing policy in Loon.
 # Sources and scope: README.md and SOURCES.md
 
 # > Meta AI / Muse / Meta Account / Llama / AI glasses
-DOMAIN-SUFFIX,meta.ai
-DOMAIN-SUFFIX,muse.ai
-DOMAIN-SUFFIX,metaaivm.com
-DOMAIN-SUFFIX,metaaiusercontent.com
-DOMAIN-SUFFIX,ecto1usercontent.com
-DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,atmeta.com
+DOMAIN-SUFFIX,ecto1usercontent.com
 DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,wit.ai
 
 # > Facebook / Messenger / shared assets and links
+DOMAIN-SUFFIX,accountkit.com
 DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,facebook.net
-DOMAIN-SUFFIX,fbcdn.net
-DOMAIN-SUFFIX,fbcdn.com
-DOMAIN-SUFFIX,fbinfra.net
-DOMAIN-SUFFIX,tfbnw.net
-DOMAIN-SUFFIX,fbsbx.com
 DOMAIN-SUFFIX,fb.com
 DOMAIN-SUFFIX,fb.me
 DOMAIN-SUFFIX,fb.watch
-DOMAIN-SUFFIX,messenger.com
+DOMAIN-SUFFIX,fbcdn.com
+DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,fbinfra.net
+DOMAIN-SUFFIX,fbsbx.com
 DOMAIN-SUFFIX,m.me
-DOMAIN-SUFFIX,accountkit.com
+DOMAIN-SUFFIX,messenger.com
+DOMAIN-SUFFIX,tfbnw.net
 
 # > Instagram / Threads
-DOMAIN-SUFFIX,instagram.com
 DOMAIN-SUFFIX,cdninstagram.com
 DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,instagram.com
 DOMAIN-SUFFIX,threads.com
 DOMAIN-SUFFIX,threads.net
 
 # > WhatsApp / WhatsApp Business
+DOMAIN-SUFFIX,wa.me
 DOMAIN-SUFFIX,whatsapp.com
 DOMAIN-SUFFIX,whatsapp.net
-DOMAIN-SUFFIX,wa.me
 
 # > Quest / Oculus / Horizon / Workplace
+DOMAIN-SUFFIX,metaquest.com
 DOMAIN-SUFFIX,oculus.com
 DOMAIN-SUFFIX,oculuscdn.com
-DOMAIN-SUFFIX,metaquest.com
 DOMAIN-SUFFIX,workplace.com
 
 # > Meta-specific third-party routes
+DOMAIN-SUFFIX,meta-agents-apps.workers.dev
 DOMAIN,meta-ohttp-config-prod.fastly-edge.com
 DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
 DOMAIN,meta.privacy-gateway.cloudflare.com

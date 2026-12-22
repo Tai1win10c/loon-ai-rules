@@ -11,20 +11,20 @@
 DOMAIN-SUFFIX,hcaptcha.com
 
 # > Artifacts JavaScript libraries
-DOMAIN,cdnjs.cloudflare.com
 DOMAIN,cdn.jsdelivr.net
 DOMAIN,cdn.tailwindcss.com
+DOMAIN,cdnjs.cloudflare.com
 DOMAIN,code.jquery.com
 DOMAIN,unpkg.com
 
 # > Optional Claude Code operational telemetry
-DOMAIN,http-intake.logs.us5.datadoghq.com
 DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN,http-intake.logs.us5.datadoghq.com
 
 # > Claude Code plugins, installers, release notes and update checks
 # Shared hosts can carry large downloads and unrelated development traffic.
-DOMAIN,storage.googleapis.com
-DOMAIN,registry.npmjs.org
+DOMAIN,formulae.brew.sh
 DOMAIN,github.com
 DOMAIN,raw.githubusercontent.com
-DOMAIN,formulae.brew.sh
+DOMAIN,registry.npmjs.org
+DOMAIN,storage.googleapis.com

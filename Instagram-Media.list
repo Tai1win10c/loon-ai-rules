@@ -1,5 +1,8 @@
+# Instagram Media CDN Split for Loon
 # Revision: 2026-12-22-media-1
-# Optional. Place before Meta-Suite. Includes images and avatars.
-# Requires DOMAIN-WILDCARD support.
+# Suggested subscription policy: Stable low-cost same-region media proxy
+# Optional. Place BEFORE Meta-Suite.list. Requires DOMAIN-WILDCARD support. Includes images and avatars.
+# Sources and scope: README.md and SOURCES.md
+
 DOMAIN,scontent.cdninstagram.com
 DOMAIN-WILDCARD,scontent-*.cdninstagram.com
