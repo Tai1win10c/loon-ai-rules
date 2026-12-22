@@ -1,0 +1,5 @@
+# Revision: 2026-12-22-media-1
+# Optional. Place before Meta-Suite. Includes images and avatars.
+# Requires DOMAIN-WILDCARD support.
+DOMAIN,scontent.cdninstagram.com
+DOMAIN-WILDCARD,scontent-*.cdninstagram.com

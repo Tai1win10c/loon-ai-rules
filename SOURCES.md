@@ -208,8 +208,26 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - 12 月 15 日确认 [ai.studio](https://ai.studio/) 跳转至 AI Studio 官网（9/10）；纳入裸域，保留对其用户部署子域的独立分流。
 - 主表 1156 条、Anthropic 可选表 13 条、Meta 独立表 60 条。复核 www.bing.com 精确规则仍缺席。
 
+## 2026-12-22 — AI Agent 与可选媒体分流
+
+按最新范围将 Manus 和 Cue 直接纳入主表。其他产品沿用原有来源限制。以下日期为核查日，分数评价用途证据，不代表每次都建立连接。
+
+- [Cue 账号说明](https://help.cue.im/en/articles/18457236-how-are-cue-and-manus-accounts-and-subscriptions-related)和 [Manus API](https://open.manus.im/docs/v2/website)支持 cue.im、manus.im、manus.ai，账号体系共用、订阅分开，官网和 API 10/10。
+- [临时预览](https://help.manus.im/en/articles/11813687-what-can-i-do-if-my-temporary-deployment-link-has-expired)和[发布站点](https://help.manus.im/en/articles/16354507-service-change-overview-how-service-change-affects-your-webdev-projects-and-website)分别对应 manus.computer、manus.space，10/10。包括其他用户发布的页面。[公开扫描](https://urlscan.io/result/01a18324-0b9d-716e-9941-705199a0791c/)显示 files.manuscdn.com，[社区规则](https://github.com/viewer12/OverseasAI.list/blob/main/rule/Surge/OverseasAI/OverseasAI.list)也收录 manuscdn.com，静态资源 9/10，可能包含大文件。
+- [grok.bot](https://grok.bot/) 指向 Grok Bot 产品页，精确入口 10/10。[官方帮助](https://grok.com/help/grok-bot)说明使用 Build 账号。[社区 CSP 记录](https://siteinfo.verkosta.info/grok.com)中的 grok-sandbox.com、cursorvm.com、groktpcontent.com 和 agent-stores 区域 S3 主机已覆盖，未重复加入。允许连接不能证明每次调用。设备分流不控制云端虚拟机的出口。
+- [NullGen 社区清单](https://nullgen.ai/block/muse)同时列出 meta-agents-apps.workers.dev 与其子域，改为租户内后缀，覆盖依据 8/10，子域实际承载的具体功能 6/10。可能包含同租户其他应用，未扩大到整个 workers.dev。
+- [YouTube 播放记录](https://github.com/nukeop/nuclear/discussions/2218)记录 googlevideo.com 的 videoplayback，音视频 9/10，包含嵌入播放等。[Instagram 开发者样本](https://github.com/dilame/instagram-private-api/issues/1518)显示同一 scontent 区域节点提供头像与视频，混合媒体 9/10，无法保证覆盖所有客户端。两份订阅均可单独停用。
+- [Loon 匹配优先级](https://nsloon.app/docs/Rule/)和[通配符语法](https://nsloon.app/docs/Rule/domain_rule/)。Instagram 媒体规则有意优先于 Meta 表的宽后缀，保留停用后的默认行为。[YouTube 地区说明](https://support.google.com/youtube/answer/16604211)列出多种位置来源，跨出口无法承诺地区不变。
+- 主表 1161 条，Anthropic 13 条，Meta 60 条，YouTube 媒体 1 条，Instagram 媒体 2 条。
+
 ## 2026-12-17 — Apple 双层独立订阅（Apple-Proxy + Apple-Direct）
 
 - **`Apple-Proxy.list`（`2026-12-17-apple-proxy-1`，59 条）**：综合 `AI-Suite.list` / `v2fly`（`apple-intelligence`、`apple-tvplus`、`formula1`）及 `NSRingo`（`TVKit v4.0.0`、`News v3.2.1`）实测主机清单，涵盖 Siri / Apple Intelligence / PCC、Apple TV+ 与体育直播（含 F1 / `umc-tempo-api.apple.com` / `linear.tv.apple.com` / `sports.apple.com` / `f1tv.com`）、Apple News / News+（含 `news-edge`、`news-sports-events`、`news-assets` 等）与 Apple Fitness+（`amp-api.fitness.apple.com`），并经 DNS 实测剔除无解析无效主机。
 - **`Apple-Direct.list`（`2026-12-17-apple-direct-3`，59 条）**：依据 [Apple 官方企业网络产品主机文档](https://support.apple.com/en-us/101555)、Apple 官方 AS714 / AS6185 双栈路由宣告，并对照社区拆分的多份 Apple 规则集（AppleAccount / AppleID / AppleDev / Apple / AppleMedia / AppleMail / AppleFirmware / AppStore）逐条去重筛选；吸纳真实在用的短链/媒体/开发者域名、Akamai/Akadns/Edgekey 负载均衡 CNAME 以及官方 IPv4/IPv6 网段，剔除 WHOIS 商标抢注垃圾域名、非 Apple 公司的 `AppleDaily`、地区受限的 `apple.news` 与第三方统计主机。
 - 在 Loon 中按顺序将 `Apple-Proxy.list`（美区代理）置于 `Apple-Direct.list`（`DIRECT`）之前，必要时对 WeatherKit / Maps / TestFlight 插件启用 `pin=true`。
+
+## 2026-12-22 — 其他服务交叉检查
+
+- [Microsoft Foundry 官方端点格式](https://learn.microsoft.com/en-us/azure/ai-studio/ai-services/concepts/endpoints)确认 openai.azure.com 下的 Azure OpenAI 资源，10/10。覆盖各租户，未扩到整个 Azure。参考 [OverseasAI](https://github.com/viewer12/OverseasAI.list/blob/main/rule/Surge/OverseasAI/OverseasAI.list)，核查时文件 Git blob 为 53ca1244954fe127e413a413161cc8e2fef4e3fe。
+- [社区主机清单](https://gist.github.com/andhxl/503572f73566c2ab41020376ddc7ed20)与上述规则收录 devin.ai，社区清单明确列出其子域。结合 [Devin 官方部署指南](https://docs.devin.ai/enterprise/deployment/overview)及前次桌面文档，用一个后缀覆盖主站、原有四个主机及同域的企业服务，平台归属 9/10，具体子域是否必需未确认。
+- [OpenAI 语音 JSON](https://openai.com/chatgpt-voice.json) 12 月 22 日复核仍为 12 月 11 日快照，859 个 IPv4 /32 相同。对照 [Claude 网络要求](https://code.claude.com/docs/en/network-config)、[Antigravity](https://antigravity.google/docs/business/networking/)及 [GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)，未扩入通用云身份、项目管理和整域 CDN。保留 Copilot 专用规则，www.bing.com 仍未收录。

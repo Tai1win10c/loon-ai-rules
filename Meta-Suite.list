@@ -1,5 +1,5 @@
 # Meta Suite for Loon
-# Revision: 2026-12-15-meta-1
+# Revision: 2026-12-22-meta-1
 # Optional subscription. Set your routing policy in Loon.
 # Sources and scope: README.md and SOURCES.md
 
@@ -49,7 +49,7 @@ DOMAIN-SUFFIX,metaquest.com
 DOMAIN-SUFFIX,workplace.com
 
 # > Meta-specific third-party routes
-DOMAIN,meta-agents-apps.workers.dev
+DOMAIN-SUFFIX,meta-agents-apps.workers.dev
 DOMAIN,meta-ohttp-config-prod.fastly-edge.com
 DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
 DOMAIN,meta.privacy-gateway.cloudflare.com

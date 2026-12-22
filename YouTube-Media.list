@@ -1,0 +1,3 @@
+# Revision: 2026-12-22-media-1
+# Optional. Use a stable same-region media proxy. Includes audio and embeds.
+DOMAIN-SUFFIX,googlevideo.com

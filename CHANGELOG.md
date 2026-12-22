@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-22 — AI Agent 与可选媒体分流
+
+- 主表新增 Manus 和 Cue 六个后缀、Grok Bot 精确入口和 Azure OpenAI 后缀，将四个 Devin 精确主机合并到 devin.ai 后缀，净增 5 条，共 1161 条。Anthropic 共享表保持 13 条。
+- Meta 表将 Muse 专属 Workers 主机改为同租户后缀，共 60 条。
+- OpenAI 官方语音清单 859 个地址未变。
+- 新增可选 YouTube-Media.list（1 条）和 Instagram-Media.list（2 条），分别绑定媒体代理。Instagram 也会分走图片和头像。原有账号规则保留。
+
 ## 2026-12-21 — 补齐实测抓包发现的德国沃达丰 TS.43 鉴权与 eSIM 端点
 
 - `Vodafone-DE-WiFiCalling.list` 升级至 `2026-12-21-vodafone-de-vowifi-2`（共 9 条规范化规则，0 重复、0 冗余）：根据 iPhone 实测抓包补入 `DOMAIN-SUFFIX,entitlement.vodafone.com`（覆盖 iOS `Entitlement/2.0` 实际调用的 `de-prod.entitlement.vodafone.com:4445`）与 `DOMAIN,sm-v4-018-a-gtm.pr.go-esim.com`（德国沃达丰 G+D eSIM ES9+ 端点），防止落入美区兜底。
