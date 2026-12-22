@@ -35,6 +35,7 @@ Loon 官方订阅规则说明：https://nsloon.app/docs/Rule/sub_rule/
 | [Vodafone-DE-WiFiCalling.lpx](Vodafone-DE-WiFiCalling.lpx) | 德国沃达丰漫游 WiFi Calling 底层增强插件（`real-ip`、`include-tun` 与德国定向 DoH） |
 | [SOURCES.md](SOURCES.md) | 来源、核验状态和维护判据 |
 | [CHANGELOG.md](CHANGELOG.md) | 每次变更原因与验证情况 |
+| [scripts/validate_rules.py](scripts/validate_rules.py) | 规则语法、CIDR 规范化、跨表去重、计数同步、异常熔断与隐私脱敏校验脚本 |
 
 ## 可选媒体分流
 
