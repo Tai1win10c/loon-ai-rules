@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2026-12-24 — 企业认证、Claude 图表与 iCloud
+
+- `AI-Suite.list`（`2026-12-24-endpoints-1`）新增 Devin 企业域和 3 个 Google 企业服务主机，共 1175 条。ChatGPT Voice 仍为 859 个 IPv4 /32。
+- `Anthropic-Shared.list`（`2026-12-24-artifacts-1`）新增 Plotly 脚本 CDN，共 14 条。
+- `Apple-Direct.list`（`2026-12-24-icloud-1`）新增两个 iCloud 服务后缀，共 65 条。未删除规则或改动网段。
+
 ## 2026-12-22 — 仓库结构化整改、跨地域 CDN 修复与维护规范固化
 
 - **`AI-Suite.list` 重构至 `2026-12-22-rectify-1`（1171 条，`voice_ipv4=859`）**：

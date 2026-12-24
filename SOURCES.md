@@ -240,3 +240,12 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - **结构化整改（`2026-12-22-rectify-1`）**：
   - [OpenAI 语音 JSON](https://openai.com/chatgpt-voice.json) 复核仍为 `2026-12-11T18:32:40.905095+00:00`（859 个 IPv4 `/32`）。
   - 彻底清理 `AI-Suite.list` 尾部（IP 段之后）散落的 46 条临时域名并归并至 IP 段之上的规范厂商分组；`AI-Suite.list`（1171 条）与 `Apple-Proxy.list`（59 条）在 Apple Intelligence 分组实现 24 == 24 严格双向同步；全量 10 个 `.list` 确定性排序并接入 `AGENTS.md` 与 `scripts/validate_rules.py` 强制门禁。
+
+## 2026-12-24 — 企业服务、Artifacts 与 iCloud
+
+以下为官方用途证据。SHA-256 对应本次抓取的文档正文，评分不代表所有客户端都需要该连接。
+
+- [Devin Desktop](https://docs.devin.ai/desktop/devin-desktop-faq) 企业登录、API、文档及会话使用专属后缀 `devinenterprise.com`，覆盖企业子域（10/10）。未将 macOS 应用名 Devin.app 当作域名。 SHA-256 `fa43ac2f145b57102049c02208f624d8e548b9eda6426287f471934acbc01501`。
+- [Antigravity 网络要求](https://antigravity.google/docs/business/networking/) 精确匹配 `auth.cloud.google`、`sts.googleapis.com`（联合身份登录）及 `cloudresourcemanager.googleapis.com`（项目发现）。其他 Google Cloud 客户端访问相同主机也会走固定出口（10/10）。 SHA-256 `10b6c46a95b0d3196a2c64ff7e73965783333fcbf701f6ab2033b83455ab6d15`。
+- [Claude Code 网络配置](https://code.claude.com/docs/en/network-config) 可选共享表精确匹配 `cdn.plot.ly`，供 Artifacts 加载图表脚本，也会匹配其他网站的同源请求（10/10）。 SHA-256 `9cbf8c370b289c6a98d060fd6731fb66d9d1b9b5149ae650598e6a44f508fb7e`。
+- [Apple 101555](https://support.apple.com/en-us/101555) 直连专属后缀 `apple-livephotoskit.com`（iCloud）与 `apzones.com`（中国区 iCloud），覆盖对应子域（10/10）。 SHA-256 `34ea741872f727feea375a732820e1e942c1303282e8dcf655bfed8b0a07117a`。

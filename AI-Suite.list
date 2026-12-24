@@ -1,6 +1,6 @@
 # AI Suite for Loon
 # Published: 2026-10-27
-# Revision: 2026-12-22-rectify-1
+# Revision: 2026-12-24-endpoints-1
 # Suggested subscription policy: Fixed overseas proxy (e.g. IPRoyal-Chain)
 # Scope: Overseas AI & agent services (retains Manus and Cue; excludes TRAE, Dify, and China-origin AI).
 # Note: Shared OAuth/CDN/risk-control hosts also match non-AI requests to those hosts.
@@ -145,6 +145,7 @@ DOMAIN,accounts.spacexsi.com
 DOMAIN-SUFFIX,codeium.com
 DOMAIN-SUFFIX,codeiumdata.com
 DOMAIN-SUFFIX,devin.ai
+DOMAIN-SUFFIX,devinenterprise.com
 DOMAIN-SUFFIX,exafunction.com
 DOMAIN-SUFFIX,windsurf.ai
 DOMAIN-SUFFIX,windsurf.build
@@ -220,16 +221,19 @@ DOMAIN,aiplatform.eu.rep.googleapis.com
 DOMAIN,aiplatform.googleapis.com
 DOMAIN,aiplatform.mtls.googleapis.com
 DOMAIN,aiplatform.us.rep.googleapis.com
+DOMAIN,auth.cloud.google
 DOMAIN,businessaicode.eu.rep.googleapis.com
 DOMAIN,businessaicode.googleapis.com
 DOMAIN,businessaicode.mtls.googleapis.com
 DOMAIN,businessaicode.us.rep.googleapis.com
+DOMAIN,cloudresourcemanager.googleapis.com
 DOMAIN,discoveryengine.googleapis.com
 DOMAIN,discoveryengine.mtls.googleapis.com
 DOMAIN,eu-discoveryengine.googleapis.com
 DOMAIN,eu-discoveryengine.mtls.googleapis.com
 DOMAIN,europe-west4-aiplatform.googleapis.com
 DOMAIN,gemini.admin.google.com
+DOMAIN,sts.googleapis.com
 DOMAIN,us-central1-aiplatform.googleapis.com
 DOMAIN,us-discoveryengine.googleapis.com
 DOMAIN,us-discoveryengine.mtls.googleapis.com

@@ -1,5 +1,5 @@
 # Anthropic Shared Dependencies for Loon
-# Revision: 2026-12-15-anthropic-shared-1
+# Revision: 2026-12-24-artifacts-1
 # Supplement to AI-Suite.list; bind both subscriptions to the same policy in Loon.
 # Official access requirements do NOT mean identical egress is mandatory.
 # Shared domains also affect unrelated apps; no credentials or user IPs included.
@@ -12,6 +12,7 @@ DOMAIN-SUFFIX,hcaptcha.com
 
 # > Artifacts JavaScript libraries
 DOMAIN,cdn.jsdelivr.net
+DOMAIN,cdn.plot.ly
 DOMAIN,cdn.tailwindcss.com
 DOMAIN,cdnjs.cloudflare.com
 DOMAIN,code.jquery.com

@@ -2,7 +2,7 @@
 
 面向个人固定出口与精细化分流的 Loon 远程规则集与底层插件仓库。首次发布：2026-10-27。
 
-当前版本：**2026-12-22-rectify-1**。有效规则 **1171 条**（主表结构化归并、补齐 Claude 云端网关与 Apple Intelligence 双表 24 条对称同步，保留 Manus 与 Cue，继续排除 TRAE、Dify 及其他中国来源 AI）；详见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**2026-12-24-endpoints-1**。有效规则 **1175 条**（补齐 Devin 企业域及 Google 企业认证与项目发现端点，Apple Intelligence 双表各 24 条，保留 Manus 与 Cue，继续排除 TRAE、Dify 及其他中国来源 AI）；详见 [CHANGELOG.md](CHANGELOG.md)。
 
 > 所有远程 `.list` 规则文件均**不包含**代理节点、账号、密码或个人固定出口 IP；分流策略统一在 Loon 订阅端绑定。请始终使用下表中的 `raw.githubusercontent.com` 原始链接，不要使用 GitHub 网页 `blob` 地址。
 
@@ -16,11 +16,11 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 | [YouTube-Media.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/YouTube-Media.list) | `2026-12-22-media-1` | **1 条** | 同地区低成本媒体代理 | 可选；剥离 `googlevideo.com` 大流量音视频，排在通用 Google/YouTube 规则前 |
 | 2 | [Instagram-Media.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Instagram-Media.list) | `2026-12-22-media-1` | **2 条** | 同地区低成本媒体代理 | 可选；剥离 `scontent*.cdninstagram.com` 媒体下载（需支持 `DOMAIN-WILDCARD`），排在 `Meta-Suite.list` 前 |
-| 3 | [AI-Suite.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/AI-Suite.list) | `2026-12-22-rectify-1` | **1171 条** | 固定出口代理（如 `IPRoyal-Chain`） | 核心海外 AI 主表（含 Manus、Cue、Claude 云端网关、认证链、支付风控、Anthropic 入站 CIDR 与 ChatGPT Voice 官方 IPv4） |
-| 4 | [Anthropic-Shared.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Anthropic-Shared.list) | `2026-12-15-anthropic-shared-1` | **13 条** | 与 `AI-Suite.list` 相同 | 可选；Claude 登录 hCaptcha、Artifacts JS 库、US5 Datadog 遥测与 CLI 更新共享主机 |
+| 3 | [AI-Suite.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/AI-Suite.list) | `2026-12-24-endpoints-1` | **1175 条** | 固定出口代理（如 `IPRoyal-Chain`） | 核心海外 AI 主表（含 Manus、Cue、Claude 云端网关、认证链、支付风控、Anthropic 入站 CIDR 与 ChatGPT Voice 官方 IPv4） |
+| 4 | [Anthropic-Shared.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Anthropic-Shared.list) | `2026-12-24-artifacts-1` | **14 条** | 与 `AI-Suite.list` 相同 | 可选；Claude 登录 hCaptcha、Artifacts JS 库、US5 Datadog 遥测与 CLI 更新共享主机 |
 | 5 | [Meta-Suite.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Meta-Suite.list) | `2026-12-22-routes-2` | **63 条** | 固定出口代理（如 `IPRoyal-Chain`） | 独立订阅；Meta AI、Muse、AI 眼镜、FB/IG/Threads/WhatsApp/Quest 及 AS32934 官方 IPv4 网段 |
 | 6 | [Apple-Proxy.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Proxy.list) | `2026-12-17-apple-proxy-1` | **59 条** | 固定美区代理 | Apple Intelligence / Siri AI / PCC、Apple TV+ 与体育（F1/MLS）、Apple News+、Fitness+；**必须排在 `Apple-Direct.list` 之前** |
-| 7 | [Apple-Direct.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list) | `2026-12-22-direct-2` | **63 条** | `DIRECT` | 其余全部 Apple 原生服务（APNs、iMessage、iCloud、App Store、全球 Akamai 专有区、公证与 AS714/AS6185 聚合双栈网段）；紧排在 `Apple-Proxy.list` 之后 |
+| 7 | [Apple-Direct.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list) | `2026-12-24-icloud-1` | **65 条** | `DIRECT` | 其余全部 Apple 原生服务（APNs、iMessage、iCloud、App Store、全球 Akamai 专有区、公证与 AS714/AS6185 聚合双栈网段）；紧排在 `Apple-Proxy.list` 之后 |
 | 8 | [Vodafone-DE-WiFiCalling.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Vodafone-DE-WiFiCalling.list) | `2026-12-21-vodafone-de-vowifi-2` | **9 条** | `德国自动策略` | 德国沃达丰（MCC 262 / AS3209 / TS.43 / eSIM ES9+）漫游 VoWiFi；**必须排在 `UK-WiFiCalling.list` 之前** |
 | 9 | [UK-WiFiCalling.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/UK-WiFiCalling.list) | `2026-12-21-uk-vowifi-1` | **3 条** | `英国自动策略` | 英国 O2 / giffgaff（MCC 234）漫游 VoWiFi 网段与 `3gppnetwork.org` 兜底后缀 |
 | 10 | [XiaoHongShu.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/XiaoHongShu.list) | `2026-11-23-xiaohongshu-1` | **6 条** | `DIRECT` | 小红书 / RedNote 站点、API 与静态 CDN 独立直连 |
@@ -48,7 +48,7 @@ Loon 官方订阅规则文档：https://nsloon.app/docs/Rule/sub_rule/
 - **验证本地同步**：在 Loon 手动刷新订阅后，确认已下载规则包含以下标记与条目：
 
 ```text
-# Revision: 2026-12-22-rectify-1
+# Revision: 2026-12-24-endpoints-1
 DOMAIN-SUFFIX,cue.im
 DOMAIN-SUFFIX,manus.ai
 DOMAIN,grok.bot
@@ -89,7 +89,7 @@ DOMAIN,us-central1-aiplatform.googleapis.com
 ## 当前边界
 
 - 现有共享主机（Google OAuth/字体、Stripe、WorkOS、Statsig、Arkose、X 登录等）会同时影响访问相同域名的非 AI 流量；官方防火墙允许列表仅代表可访问性要求，规则集不承诺未来任意新增域名、第三方 MCP 或云端服务端出站零泄漏。
-- ChatGPT Voice 使用 2026-12-22 复核的 OpenAI 官方 JSON 快照（上游日期 2026-12-11 UTC），包含 859 个 IPv4 /32 目的地址。语音 UDP 转发、IPv6 与代理链稳定性需在设备端另行验证。
+- ChatGPT Voice 使用 2026-12-24 复核的 OpenAI 官方 JSON 快照（上游日期 2026-12-11 UTC），包含 859 个 IPv4 /32 目的地址。语音 UDP 转发、IPv6 与代理链稳定性需在设备端另行验证。
 
 ---
 
