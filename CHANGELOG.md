@@ -1,5 +1,9 @@
 # 变更记录
 
+## 2026-12-27 — Google AI Studio 与 Kiro 登录
+
+- `AI-Suite.list`（`2026-12-27-studio-1`）新增 AI Studio 短链、两个 Applets API 和 Kiro 联合登录主机，共 1179 条。未删除规则。ChatGPT Voice 仍为 859 个 IPv4 /32。
+
 ## 2026-12-24 — 企业认证、Claude 图表与 iCloud
 
 - `AI-Suite.list`（`2026-12-24-endpoints-1`）新增 Devin 企业域和 3 个 Google 企业服务主机，共 1175 条。ChatGPT Voice 仍为 859 个 IPv4 /32。

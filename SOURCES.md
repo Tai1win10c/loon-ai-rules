@@ -249,3 +249,9 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - [Antigravity 网络要求](https://antigravity.google/docs/business/networking/) 精确匹配 `auth.cloud.google`、`sts.googleapis.com`（联合身份登录）及 `cloudresourcemanager.googleapis.com`（项目发现）。其他 Google Cloud 客户端访问相同主机也会走固定出口（10/10）。 SHA-256 `10b6c46a95b0d3196a2c64ff7e73965783333fcbf701f6ab2033b83455ab6d15`。
 - [Claude Code 网络配置](https://code.claude.com/docs/en/network-config) 可选共享表精确匹配 `cdn.plot.ly`，供 Artifacts 加载图表脚本，也会匹配其他网站的同源请求（10/10）。 SHA-256 `9cbf8c370b289c6a98d060fd6731fb66d9d1b9b5149ae650598e6a44f508fb7e`。
 - [Apple 101555](https://support.apple.com/en-us/101555) 直连专属后缀 `apple-livephotoskit.com`（iCloud）与 `apzones.com`（中国区 iCloud），覆盖对应子域（10/10）。 SHA-256 `34ea741872f727feea375a732820e1e942c1303282e8dcf655bfed8b0a07117a`。
+
+## 2026-12-27 — Google AI Studio 与 Kiro 登录
+
+- [v2fly/google-deepmind](https://github.com/v2fly/domain-list-community/commit/6f99e9d9e788135c0317326acc2c77e7fc33d728)（[PR 4536](https://github.com/v2fly/domain-list-community/pull/4536)）提供三个精确主机。`ai.dev` 实测 301 跳转至 https://aistudio.google.com/ （10/10）。`alkalimakersuiteapplets.pa.clients.google.com`、`alkalimakersuiteapplets.pa.clients6.google.com` 用于 AI Studio Applets（社区证据，8/10）。仅匹配指定主机，不扩大 Google 共享域。
+- 2026-12-27 使用 https://dns.google/resolve 分别查询三个主机的 A、AAAA、CNAME。均有双栈地址，仅 clients 版本返回别名 `clients.l.google.com`，不收录共享别名。
+- [Kiro 防火墙文档](https://kiro.dev/docs/privacy-and-security/firewalls/) 明列 `cognito-identity.us-east-1.amazonaws.com` 用于 Google / GitHub 联合登录（10/10）。精确匹配也会影响同一区域使用该 Cognito 服务的其他应用。未扩展 AWS WAF 整域。SHA-256 `e23c78161e0a1de60fe909d5fba9d1f69971dee17cf6691e8c425436c7bcbc68`。
