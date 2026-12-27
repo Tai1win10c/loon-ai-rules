@@ -1,5 +1,5 @@
 # Meta Suite for Loon
-# Revision: 2026-12-22-routes-2
+# Revision: 2026-12-27-meta-env-1
 # Optional subscription. Set your routing policy in Loon.
 # Sources and scope: README.md and SOURCES.md
 
@@ -17,17 +17,25 @@ DOMAIN-SUFFIX,wit.ai
 
 # > Facebook / Messenger / shared assets and links
 DOMAIN-SUFFIX,accountkit.com
+DOMAIN-SUFFIX,facebook-hardware.com
 DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,facebook.net
 DOMAIN-SUFFIX,fb.com
+DOMAIN-SUFFIX,fb.gg
 DOMAIN-SUFFIX,fb.me
 DOMAIN-SUFFIX,fb.watch
 DOMAIN-SUFFIX,fbcdn.com
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,fbinfra.net
+DOMAIN-SUFFIX,fbmessenger.com
 DOMAIN-SUFFIX,fbsbx.com
+DOMAIN-SUFFIX,fbsbx.net
+DOMAIN-SUFFIX,fburl.com
+DOMAIN-SUFFIX,fbwat.ch
 DOMAIN-SUFFIX,m.me
+DOMAIN-SUFFIX,mapillary.com
 DOMAIN-SUFFIX,messenger.com
+DOMAIN-SUFFIX,sparkar.com
 DOMAIN-SUFFIX,tfbnw.net
 
 # > Instagram / Threads
@@ -46,17 +54,19 @@ DOMAIN-SUFFIX,whatsapp.net
 DOMAIN-SUFFIX,metaquest.com
 DOMAIN-SUFFIX,oculus.com
 DOMAIN-SUFFIX,oculuscdn.com
+DOMAIN-SUFFIX,oculusvr.com
 DOMAIN-SUFFIX,workplace.com
 
 # > Meta-specific third-party routes
 DOMAIN-SUFFIX,meta-agents-apps.workers.dev
+DOMAIN,fbcdn-a.akamaihd.net
 DOMAIN,meta-ohttp-config-prod.fastly-edge.com
 DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
 DOMAIN,meta.privacy-gateway.cloudflare.com
 DOMAIN,o4509963614355457.ingest.us.sentry.io
 DOMAIN,whatsapp-api.arkoselabs.com
 
-# > Meta / WhatsApp / Messenger official AS32934 IPv4 networks
+# > Meta / WhatsApp / Messenger official AS32934 / AS63293 / AS54115 networks
 IP-CIDR,31.13.24.0/21,no-resolve
 IP-CIDR,31.13.64.0/18,no-resolve
 IP-CIDR,45.64.40.0/22,no-resolve
@@ -66,16 +76,23 @@ IP-CIDR,66.220.144.0/20,no-resolve
 IP-CIDR,69.63.176.0/20,no-resolve
 IP-CIDR,69.171.224.0/19,no-resolve
 IP-CIDR,74.119.76.0/22,no-resolve
-IP-CIDR,102.132.96.0/20,no-resolve
+IP-CIDR,102.132.96.0/19,no-resolve
+IP-CIDR,102.221.188.0/22,no-resolve
 IP-CIDR,103.4.96.0/22,no-resolve
-IP-CIDR,129.134.0.0/17,no-resolve
+IP-CIDR,129.134.0.0/16,no-resolve
 IP-CIDR,157.240.0.0/16,no-resolve
 IP-CIDR,163.70.128.0/17,no-resolve
 IP-CIDR,163.77.132.0/23,no-resolve
 IP-CIDR,163.77.136.0/23,no-resolve
 IP-CIDR,163.77.160.0/20,no-resolve
+IP-CIDR,163.114.128.0/20,no-resolve
 IP-CIDR,173.252.64.0/18,no-resolve
 IP-CIDR,179.60.192.0/22,no-resolve
 IP-CIDR,185.60.216.0/22,no-resolve
 IP-CIDR,185.89.216.0/22,no-resolve
+IP-CIDR,199.201.64.0/22,no-resolve
 IP-CIDR,204.15.20.0/22,no-resolve
+IP-CIDR6,2620:0:1c00::/40,no-resolve
+IP-CIDR6,2620:10d:c090::/44,no-resolve
+IP-CIDR6,2a03:2880::/29,no-resolve
+IP-CIDR6,2c0f:ef78::/32,no-resolve

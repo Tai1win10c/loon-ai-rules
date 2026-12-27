@@ -26,7 +26,7 @@ This repository hosts personal remote rulesets (`.list`) and Loon V2 plugins (`.
 | --- | --- | --- |
 | `AI-Suite.list` | Core overseas AI & agent services, shared OAuth/risk-control, Anthropic inbound CIDRs, ChatGPT Voice IPv4 snapshot | Mutually exclusive with `Anthropic-Shared.list` & `Meta-Suite.list`; **all domain sections must remain above IP-CIDR blocks**; no duplicate `# >` headers |
 | `Anthropic-Shared.list` | Optional Claude shared dependencies (Artifacts JS CDNs, hCaptcha, US5 Datadog, CLI plugins/updaters) | 0 overlap with `AI-Suite.list` and `Meta-Suite.list` |
-| `Meta-Suite.list` | Meta AI / Muse / AI glasses / Facebook / Instagram / Threads / WhatsApp / Quest / AS32934 IPv4 | 0 overlap with `AI-Suite.list` and `Anthropic-Shared.list` |
+| `Meta-Suite.list` | Meta AI / Muse / AI glasses / Facebook / Instagram / Threads / WhatsApp / Quest / Mapillary / Spark AR / AS32934, AS63293 & AS54115 dual-stack IPv4 & IPv6 | 0 overlap with `AI-Suite.list` and `Anthropic-Shared.list` |
 | `Apple-Proxy.list` | Apple Intelligence / Siri AI / PCC + Apple TV+ / Sports (F1/MLS) + Apple News+ + Fitness+ | `# > Apple Intelligence...` section **must maintain exact 1:1 bidirectional parity** with `AI-Suite.list`; narrower `*.apple.com` / `*.icloud.com` rules intentionally precede `Apple-Direct.list` |
 | `Apple-Direct.list` | All other native Apple services, Akamai/Akadns/Edgekey CNAMEs, notarization, AS714/AS6185 dual-stack CIDRs | 0 identical rule lines with `Apple-Proxy.list` |
 | `YouTube-Media.list` | Optional `googlevideo.com` media proxy offload | Placed before general Google/YouTube rules; never add full `youtube.com` |
@@ -48,17 +48,18 @@ This repository hosts personal remote rulesets (`.list`) and Loon V2 plugins (`.
 ## 3. Four-Layer Daily Intelligence Workflow
 
 Use the canonical registry at the top of `SOURCES.md`:
-1. **Layer 1 (Dynamic IP / JSON / BGP ASN)**:
+1. **Layer 1 (Dynamic IP / JSON / Multi-ASN Dual-Stack BGP & RIR WHOIS)**:
    - Fetch `https://openai.com/chatgpt-voice.json` and diff IPv4 `/32` sets against `AI-Suite.list`.
    - Check `https://platform.claude.com/docs/en/api/ip-addresses` and RIPE RIS `AS399358` (inbound API/Console only — never mix outbound crawler ranges).
-   - Check RIPE RIS `AS32934` (Meta) and `AS714`/`AS6185` + Apple `101555` (Apple), aggregating with `ipaddress.collapse_addresses()`.
+   - Check RIPE RIS across **all vendor sister ASNs and dual-stack families (`IP-CIDR` + `IP-CIDR6`)**: Meta (`AS32934`, `AS63293` FACEBOOK-OFFNET, `AS54115` FACEBOOK-CORP) and Apple (`AS714`, `AS6185` + Apple `101555`). Cross-check RIR WHOIS parent allocations when adjacent sister-ASN prefixes belong to the same official netblock, and collapse contiguous ranges via `ipaddress.collapse_addresses()`.
 2. **Layer 2 (Official Network / Firewall Allowlists)**:
    - Check OpenAI, Anthropic (Claude Code + Desktop), Cursor / Grok Build, GitHub Copilot, Google AI (Gemini / Antigravity / Vertex Live / Stitch / Jules / Opal), Kiro, Devin, Manus / Cue, Meta / Quest, and Apple enterprise network docs.
-3. **Layer 3 (Upstream Community Diffs — Fast-Path API First)**:
-   - Query recent commits/PRs (last 48–72h) via GitHub API for `v2fly/domain-list-community`, `SukkaW/Surge`, `viewer12/OverseasAI.list`, `Tartarus2014/Loon-Script`, `blackmatrix7/ios_rule_script`, `MetaCubeX/meta-rules-dat`, `NSRingo`, and `ip.net.coffee`; fetch full files only when changed.
-4. **Layer 4 (Community Issues / Reddit + DoH Liveness Check)**:
+3. **Layer 3 (Upstream Community Diffs + Recursive Baseline Gap Sweeps)**:
+   - Query recent commits/PRs (last 48–72h) via GitHub API for `v2fly/domain-list-community`, `SukkaW/Surge`, `viewer12/OverseasAI.list`, `Tartarus2014/Loon-Script`, `blackmatrix7/ios_rule_script`, `MetaCubeX/meta-rules-dat`, `NSRingo`, and `ip.net.coffee`; fetch full files when changed.
+   - Do **not** rely solely on 72h diffs: recursively expand upstream `include:` sub-lists (e.g., `v2fly` `data/meta` -> `facebook`, `instagram`, `messenger`, `meta-ai`, `oculus`, `threads`, `whatsapp`) and periodically run baseline gap sweeps covering native client auxiliary subsystems (shortlinks/redirectors, map/geolocation tiles, camera/AR engines, sandbox/attachment hosts, hardware telemetry, and dedicated vendor Akamai/CDN CNAMEs).
+4. **Layer 4 (Community Issues / Reddit + DoH & RIPE ASN/WHOIS Ownership Gate)**:
    - Check recent 7-day developer issues/changelogs for new WebRTC/LiveKit/TURN relays, remote MCP endpoints, OAuth/SSO/risk-control hosts, and IDE update buckets.
-   - Verify non-official candidate domains via trusted overseas DoH (`https://cloudflare-dns.com/dns-query` or `https://dns.google/resolve`) across `A`, `AAAA`, and `CNAME` before inclusion.
+   - Verify non-official/upstream candidate domains via trusted overseas DoH (`https://cloudflare-dns.com/dns-query` or `https://dns.google/resolve`) across `A`, `AAAA`, and `CNAME`, **and verify ownership via RIPE Stat (`prefix-overview` / `whois`)** so resolved IPs/CNAMEs actually belong to the target vendor's ASNs or verified dedicated CDN zones — automatically rejecting dead/parked typosquats and unrelated third-party brand collisions (e.g., `vibes.ai` resolving to AWS `AS16509`).
    - Never treat a fetch failure/timeout as "no change", and never delete existing rules because an upstream failed to fetch.
 
 ---

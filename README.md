@@ -18,7 +18,7 @@
 | 2 | [Instagram-Media.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Instagram-Media.list) | `2026-12-22-media-1` | **2 条** | 同地区低成本媒体代理 | 可选；剥离 `scontent*.cdninstagram.com` 媒体下载（需支持 `DOMAIN-WILDCARD`），排在 `Meta-Suite.list` 前 |
 | 3 | [AI-Suite.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/AI-Suite.list) | `2026-12-27-studio-1` | **1179 条** | 固定出口代理（如 `IPRoyal-Chain`） | 核心海外 AI 主表（含 Manus、Cue、Claude 云端网关、认证链、支付风控、Anthropic 入站 CIDR 与 ChatGPT Voice 官方 IPv4） |
 | 4 | [Anthropic-Shared.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Anthropic-Shared.list) | `2026-12-24-artifacts-1` | **14 条** | 与 `AI-Suite.list` 相同 | 可选；Claude 登录 hCaptcha、Artifacts JS 库、US5 Datadog 遥测与 CLI 更新共享主机 |
-| 5 | [Meta-Suite.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Meta-Suite.list) | `2026-12-22-routes-2` | **63 条** | 固定出口代理（如 `IPRoyal-Chain`） | 独立订阅；Meta AI、Muse、AI 眼镜、FB/IG/Threads/WhatsApp/Quest 及 AS32934 官方 IPv4 网段 |
+| 5 | [Meta-Suite.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Meta-Suite.list) | `2026-12-27-meta-env-1` | **80 条** | 固定出口代理（如 `IPRoyal-Chain`） | 独立订阅；Meta AI、Muse、AI 眼镜、FB/IG/Threads/WhatsApp/Quest、Mapillary/Spark AR 及 AS32934/AS63293/AS54115 官方双栈网段 |
 | 6 | [Apple-Proxy.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Proxy.list) | `2026-12-17-apple-proxy-1` | **59 条** | 固定美区代理 | Apple Intelligence / Siri AI / PCC、Apple TV+ 与体育（F1/MLS）、Apple News+、Fitness+；**必须排在 `Apple-Direct.list` 之前** |
 | 7 | [Apple-Direct.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Apple-Direct.list) | `2026-12-24-icloud-1` | **65 条** | `DIRECT` | 其余全部 Apple 原生服务（APNs、iMessage、iCloud、App Store、全球 Akamai 专有区、公证与 AS714/AS6185 聚合双栈网段）；紧排在 `Apple-Proxy.list` 之后 |
 | 8 | [Vodafone-DE-WiFiCalling.list](https://raw.githubusercontent.com/Tai1win10c/loon-ai-rules/main/Vodafone-DE-WiFiCalling.list) | `2026-12-21-vodafone-de-vowifi-2` | **9 条** | `德国自动策略` | 德国沃达丰（MCC 262 / AS3209 / TS.43 / eSIM ES9+）漫游 VoWiFi；**必须排在 `UK-WiFiCalling.list` 之前** |
@@ -67,7 +67,7 @@ DOMAIN,us-central1-aiplatform.googleapis.com
 
 ### 3. Meta 独立订阅（`Meta-Suite.list`）
 
-涵盖 Meta AI、Muse、AI 眼镜云端、Facebook、Messenger、Instagram、Threads、WhatsApp、Quest / Oculus / Horizon 与 AS32934 官方 IPv4 `no-resolve` 网段，与 `AI-Suite.list` 零重复。未开启 `Instagram-Media.list` 时，普通社交与媒体下载也会走该策略；AI 眼镜经本地临时 Wi-Fi 的传输仍由手机直连处理。
+涵盖 Meta AI、Muse、AI 眼镜云端、Facebook、Messenger、Instagram、Threads、WhatsApp、Quest / Oculus / Horizon、Mapillary 街景地图、Spark AR 与 AS32934 / AS63293 / AS54115 官方双栈 IPv4/IPv6 `no-resolve` 网段，与 `AI-Suite.list` 零重复。未开启 `Instagram-Media.list` 时，普通社交与媒体下载也会走该策略；AI 眼镜经本地临时 Wi-Fi 的传输仍由手机直连处理。
 
 ### 4. Apple 双层分流（`Apple-Proxy.list` -> `Apple-Direct.list`）
 

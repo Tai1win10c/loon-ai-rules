@@ -21,7 +21,7 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 | --- | --- | --- |
 | L1 动态 IP | OpenAI ChatGPT Voice | https://openai.com/chatgpt-voice.json |
 | L1 官方/BGP | Anthropic 入站 CIDR & AS399358 | https://platform.claude.com/docs/en/api/ip-addresses ；https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS399358 |
-| L1 BGP ASN | Meta AS32934 | https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934 |
+| L1 BGP ASN & WHOIS | Meta AS32934 / AS63293 / AS54115 (双栈) | https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934 ；https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS63293 ；https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS54115 |
 | L1 BGP ASN | Apple AS714 / AS6185 | https://support.apple.com/en-us/101555 ；https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS714 |
 | L2 官方文档 | OpenAI / ChatGPT / Codex | https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps |
 | L2 官方文档 | Claude Code / Desktop | https://code.claude.com/docs/en/network-config ；https://code.claude.com/docs/en/desktop |
@@ -255,3 +255,12 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - [v2fly/google-deepmind](https://github.com/v2fly/domain-list-community/commit/6f99e9d9e788135c0317326acc2c77e7fc33d728)（[PR 4536](https://github.com/v2fly/domain-list-community/pull/4536)）提供三个精确主机。`ai.dev` 实测 301 跳转至 https://aistudio.google.com/ （10/10）。`alkalimakersuiteapplets.pa.clients.google.com`、`alkalimakersuiteapplets.pa.clients6.google.com` 用于 AI Studio Applets（社区证据，8/10）。仅匹配指定主机，不扩大 Google 共享域。
 - 2026-12-27 使用 https://dns.google/resolve 分别查询三个主机的 A、AAAA、CNAME。均有双栈地址，仅 clients 版本返回别名 `clients.l.google.com`，不收录共享别名。
 - [Kiro 防火墙文档](https://kiro.dev/docs/privacy-and-security/firewalls/) 明列 `cognito-identity.us-east-1.amazonaws.com` 用于 Google / GitHub 联合登录（10/10）。精确匹配也会影响同一区域使用该 Cognito 服务的其他应用。未扩展 AWS WAF 整域。SHA-256 `e23c78161e0a1de60fe909d5fba9d1f69971dee17cf6691e8c425436c7bcbc68`。
+
+## 2026-12-27 — Meta 客户端短链、地图/AR 依赖与三 ASN 双栈网段核查
+
+- **Meta 客户端运营域名核验（Cloudflare DoH 活性确认，9/10）**：
+  - 对照 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/master/data)（`facebook`、`messenger`、`oculus`）并通过 Cloudflare DoH 逐项验证解析指向 Meta `AS32934`（`57.144.x.x` / `157.240.x.x`）及官方 Akamai 专有入口，向 `Meta-Suite.list` 补入 `facebook-hardware.com`、`fb.gg`、`fbmessenger.com`、`fbsbx.net`、`fburl.com`、`fbwat.ch`、`mapillary.com`、`sparkar.com`、`oculusvr.com` 与精确主机 `DOMAIN,fbcdn-a.akamaihd.net`。
+  - 核查 `v2fly` `data/meta-ai` 收录的 `vibes.ai` 解析至 Amazon `AS16509`（第三方实体），未予纳入。
+- **Meta 官方三 ASN 双栈网段补齐（RIPE RIS + RIR WHOIS，10/10）**：
+  - 核查 [RIPE RIS AS32934](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934)（Meta Platforms）、[AS63293](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS63293)（FACEBOOK-OFFNET 边缘缓存）与 [AS54115](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS54115)（FACEBOOK-CORP）及 RIR WHOIS 归属：将 `102.132.96.0/20` 扩展归并为 `102.132.96.0/19`（`FacebookSA-v4`），将 `129.134.0.0/17` 扩展归并为 `129.134.0.0/16`（`THEFA-3`），新增 `102.221.188.0/22`（`Facebook-Africa`）、`163.114.128.0/20`（`Facebook-Corp`）、`199.201.64.0/22`（`FACEBOOK-CORP`），并补入 4 条官方 IPv6 `no-resolve` 网段：`2620:0:1c00::/40`、`2620:10d:c090::/44`、`2a03:2880::/29`（`IE-FACEBOOK-201100822`）、`2c0f:ef78::/32`（`FacebookSA-v6`）。
+  - `Meta-Suite.list` 升级至 `2026-12-27-meta-env-1`（80 条），与 `AI-Suite.list` 及 `Anthropic-Shared.list` 保持 0 重复。

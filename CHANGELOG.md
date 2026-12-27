@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-27 — Meta 全家桶域名与 AS32934/AS63293/AS54115 双栈网段补齐
+
+- **`Meta-Suite.list` 更新至 `2026-12-27-meta-env-1`（63 → 80 条，净增 +17 条）**：
+  - 补齐经过 Cloudflare DoH 活性核验直指 Meta AS32934 的客户端短链、硬件遥测、地图与 AR 域名：`facebook-hardware.com`、`fb.gg`、`fbmessenger.com`、`fbsbx.net`、`fburl.com`、`fbwat.ch`、`mapillary.com`、`sparkar.com`、`oculusvr.com` 及 Akamai 静态主机 `fbcdn-a.akamaihd.net`（排除指向第三方 AWS 的非 Meta 域名 `vibes.ai`）。
+  - 扩展补齐 Meta 三大官方 BGP ASN（`AS32934` 主网、`AS63293` FACEBOOK-OFFNET 边缘缓存、`AS54115` FACEBOOK-CORP）双栈网段：将 `102.132.96.0/20` 合并归并为 RIR 整段 `102.132.96.0/19`，将 `129.134.0.0/17` 合并归并为 RIR 整段 `129.134.0.0/16`，新增 `102.221.188.0/22`、`163.114.128.0/20`、`199.201.64.0/22`，并首次补入 4 条官方 IPv6 `no-resolve` 前缀（`2620:0:1c00::/40`、`2620:10d:c090::/44`、`2a03:2880::/29`、`2c0f:ef78::/32`），防止原生 App 内置 IPv6 裸地址绕过域名规则泄漏真实运营商 IPv6。
+- **巡检规范同步升级**：更新 `AGENTS.md` 与 `SOURCES.md`，将多 ASN 双栈核查、上游 `include:` 子表递归基线扫描及 DoH + RIPE ASN/WHOIS 归属过滤固化为每日巡检标准。
+
 ## 2026-12-27 — Google AI Studio 与 Kiro 登录
 
 - `AI-Suite.list`（`2026-12-27-studio-1`）新增 AI Studio 短链、两个 Applets API 和 Kiro 联合登录主机，共 1179 条。未删除规则。ChatGPT Voice 仍为 859 个 IPv4 /32。
