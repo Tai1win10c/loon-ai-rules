@@ -1,6 +1,6 @@
 # AI Suite for Loon
 # Published: 2026-10-27
-# Revision: 2026-12-27-studio-1
+# Revision: 2026-12-30-ai-entry-1
 # Suggested subscription policy: Fixed overseas proxy (e.g. IPRoyal-Chain)
 # Scope: Overseas AI & agent services (retains Manus and Cue; excludes TRAE, Dify, and China-origin AI).
 # Note: Shared OAuth/CDN/risk-control hosts also match non-AI requests to those hosts.
@@ -108,6 +108,8 @@ DOMAIN-SUFFIX,claude.site
 DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-SUFFIX,claudemcpcontent.com
 DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN,claude.new
+DOMAIN,claudepages.dev
 
 # > Claude Cloud Gateways & Third-Party Hosts
 DOMAIN,anthropic-com.ghost.io
@@ -256,6 +258,7 @@ DOMAIN,aisandbox-pa.googleapis.com
 DOMAIN,gemini.gstatic.com
 DOMAIN,geminiweb-pa.clients.google.com
 DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN,google.ai
 DOMAIN,robinfrontend-pa.googleapis.com
 
 # > Google Gemini in Workspace

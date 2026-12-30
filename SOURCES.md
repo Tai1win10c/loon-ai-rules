@@ -264,3 +264,11 @@ AI-Suite.list 以用户提供的现用规则为基线。首次发布没有逐个
 - **Meta 官方三 ASN 双栈网段补齐（RIPE RIS + RIR WHOIS，10/10）**：
   - 核查 [RIPE RIS AS32934](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934)（Meta Platforms）、[AS63293](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS63293)（FACEBOOK-OFFNET 边缘缓存）与 [AS54115](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS54115)（FACEBOOK-CORP）及 RIR WHOIS 归属：将 `102.132.96.0/20` 扩展归并为 `102.132.96.0/19`（`FacebookSA-v4`），将 `129.134.0.0/17` 扩展归并为 `129.134.0.0/16`（`THEFA-3`），新增 `102.221.188.0/22`（`Facebook-Africa`）、`163.114.128.0/20`（`Facebook-Corp`）、`199.201.64.0/22`（`FACEBOOK-CORP`），并补入 4 条官方 IPv6 `no-resolve` 网段：`2620:0:1c00::/40`、`2620:10d:c090::/44`、`2a03:2880::/29`（`IE-FACEBOOK-201100822`）、`2c0f:ef78::/32`（`FacebookSA-v6`）。
   - `Meta-Suite.list` 升级至 `2026-12-27-meta-env-1`（80 条），与 `AI-Suite.list` 及 `Anthropic-Shared.list` 保持 0 重复。
+
+## 2026-12-30 — Claude 与 Google AI 入口
+
+- [v2fly Anthropic 清单](https://github.com/v2fly/domain-list-community/blob/4cd51a28285acfbbc095d6e1d92dd625b9e365f0/data/anthropic)（blob `a22014bbce13aa97e8b628ca9147f3fc37711449`）。[claude.new](https://claude.new/) 返回 302 至 Claude 新对话页（10/10），[claudepages.dev](https://claudepages.dev/) 返回 200 和 Claudepages 标识（9/10）。双栈地址为 [160.79.104.10](https://stat.ripe.net/data/prefix-overview/data.json?resource=160.79.104.10) 和 [2607:6bc0::10](https://stat.ripe.net/data/prefix-overview/data.json?resource=2607:6bc0::10)，均属 AS399358。只匹配两个入口，不扩展用户内容子域。
+- [v2fly 变更 b577a43c23e331ffe862c910c028c9b80cae97a4](https://github.com/v2fly/domain-list-community/commit/b577a43c23e331ffe862c910c028c9b80cae97a4) 中的 [google.ai](https://google.ai/) 返回 301 至 Google 搜索 AI 模式（9/10）。[IPv4](https://stat.ripe.net/data/prefix-overview/data.json?resource=216.239.32.29) 与 [IPv6](https://stat.ripe.net/data/prefix-overview/data.json?resource=2001:4860:4802:32::1d) 均属 AS15169。仅匹配跳转入口，不接管通用搜索。
+- 三个主机均以 [Google DoH](https://dns.google/resolve) 核查 A、AAAA、CNAME，均有双栈直答，无 CNAME。仅新增精确 DOMAIN。置信度针对归属和入口用途，未验证客户端必须同出口。
+- [Voice JSON](https://openai.com/chatgpt-voice.json) 时间戳 2026-12-11T18:32:40.905095+00:00，859 个 IPv4 /32（+0 / −0）。AS399358 的 2607:6bc0:11::/48 未列入官方入站范围，暂不新增。
+- 核查限制：Vertex Live 文档直连 403，改查索引；Stitch 产品页仅返回页面框架。GitHub 匿名 API 限流，改用授权接口。igcdn.com 的 DoH 查询返回 SERVFAIL，claudestudio.com 的 HTTPS 返回 522。均未据此删除规则。

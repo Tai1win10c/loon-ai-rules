@@ -1,5 +1,9 @@
 # 变更记录
 
+## 2026-12-30 — Claude 与 Google AI 入口
+
+- `AI-Suite.list`（`2026-12-30-ai-entry-1`）新增 3 条精确域名规则 `claude.new`、`claudepages.dev`、`google.ai`，共 1182 条。未删除规则，Voice 保持 859 个 IPv4 /32。
+
 ## 2026-12-27 — Meta 全家桶域名与 AS32934/AS63293/AS54115 双栈网段补齐
 
 - **`Meta-Suite.list` 更新至 `2026-12-27-meta-env-1`（63 → 80 条，净增 +17 条）**：
